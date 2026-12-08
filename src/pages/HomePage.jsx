@@ -26,6 +26,9 @@ export function HomePage() {
           <Link className="button primary" to="/ideas">
             Plan my week
           </Link>
+          <Link className="button" to="/repurpose">
+            Repurpose content
+          </Link>
           <Link className="button" to="/calendar">
             Calendar
           </Link>

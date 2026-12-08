@@ -61,3 +61,31 @@ export const updateEntry = (token, id, changes) =>
 
 export const deleteEntry = (token, id) =>
   request(`/calendar/${encodeURIComponent(id)}`, { method: 'DELETE', token })
+
+export const createRepurposeJob = (token, input) =>
+  request('/jobs', { method: 'POST', body: { type: 'repurpose', ...input }, token })
+
+// Reserves an upload; the response says where to send the file (S3 or the API).
+export const createUpload = (token, { fileName, size }) =>
+  request('/uploads', { method: 'POST', body: { fileName, size }, token })
+
+export async function uploadFile(token, upload, file) {
+  const direct = upload.target === 'direct' // presigned S3 URL: no API token
+  const headers = { ...upload.headers }
+  if (!direct && token) headers.Authorization = `Bearer ${token}`
+
+  let res
+  try {
+    res = await fetch(direct ? upload.url : `${BASE_URL}${upload.url}`, {
+      method: upload.method,
+      headers,
+      body: file,
+    })
+  } catch {
+    throw new ApiError(0, "Couldn't upload the file. Check your connection and try again.")
+  }
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}))
+    throw new ApiError(direct ? 0 : res.status, data.error || `Upload failed (${res.status})`)
+  }
+}

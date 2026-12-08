@@ -1,10 +1,10 @@
 import { platformLabel } from './platforms.js'
 
-export function PostCard({ post }) {
+export function PostCard({ post, label = `Day ${post.day}` }) {
   return (
     <article className="post-card">
       <p className="post-meta">
-        <span className="day">Day {post.day}</span>
+        <span className="day">{label}</span>
         <span className="platform">{platformLabel(post.platform)}</span>
       </p>
       <h2>{post.idea}</h2>

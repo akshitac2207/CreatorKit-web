@@ -3,52 +3,8 @@ import { useAuth } from '../auth/useAuth.js'
 import { usePlanJob } from '../jobs/usePlanJob.js'
 import { PostCard } from './PostCard.jsx'
 import { AddToCalendar } from '../calendar/AddToCalendar.jsx'
-import { stepByKey, stepStates } from '../jobs/planSteps.js'
-
-const STATE_LABEL = { done: 'done', active: 'working now', pending: 'waiting' }
-
-function AgentSteps({ progress }) {
-  return (
-    <ol className="agent-steps" aria-label="Agent progress">
-      {stepStates(progress).map((step, i) => (
-        <li key={step.key} className={`agent-step ${step.state}`}>
-          <span className="step-marker" aria-hidden="true">
-            {step.state === 'done' ? '✓' : i + 1}
-          </span>
-          <span>
-            <span className="step-agent">{step.agent}</span>
-            <span className="muted"> · {step.task}</span>
-            <span className="visually-hidden"> ({STATE_LABEL[step.state]})</span>
-          </span>
-        </li>
-      ))}
-    </ol>
-  )
-}
-
-function progressTitle(phase, progress) {
-  if (phase === 'starting') return 'Creating your plan…'
-  if (phase === 'queued') return 'Queued. Waiting for the agents to start…'
-  const active = stepByKey(progress?.step)
-  return active ? `${active.agent} is working…` : 'Writing your week…'
-}
-
-function Progress({ phase, progress, slow }) {
-  return (
-    <section className="status-panel progress-panel" role="status" aria-live="polite">
-      <div className="progress-head">
-        <span className="spinner" aria-hidden="true" />
-        <p className="status-title">{progressTitle(phase, progress)}</p>
-      </div>
-      {phase !== 'starting' && <AgentSteps progress={progress} />}
-      <p className="muted">
-        {slow
-          ? 'Still waiting for the agents service to pick this up. Is it running?'
-          : 'This usually takes under a minute. You can leave this page and come back.'}
-      </p>
-    </section>
-  )
-}
+import { FailedStep, JobProgress } from '../jobs/JobProgress.jsx'
+import { PLAN_STEPS } from '../jobs/planSteps.js'
 
 export function IdeaBoardPage() {
   const { user } = useAuth()
@@ -70,6 +26,9 @@ export function IdeaBoardPage() {
         <nav className="actions">
           <Link className="button" to="/home">
             Home
+          </Link>
+          <Link className="button" to="/repurpose">
+            Repurpose
           </Link>
           <Link className="button" to="/calendar">
             Calendar
@@ -104,24 +63,31 @@ export function IdeaBoardPage() {
             Get 7 post ideas for the week, each with a hook, a short script, a caption and
             hashtags.
           </p>
-          <button type="button" className="primary" onClick={start}>
+          <button type="button" className="primary" onClick={() => start()}>
             Generate my week
           </button>
         </section>
       )}
 
-      {busy && !pollFailed && <Progress phase={phase} progress={job?.progress} slow={slow} />}
+      {busy && !pollFailed && (
+        <JobProgress
+          phase={phase}
+          progress={job?.progress}
+          slow={slow}
+          steps={PLAN_STEPS}
+          startingText="Creating your plan…"
+          runningText="Writing your week…"
+        />
+      )}
 
       {phase === 'failed' && (
         <section className="status-panel failed" role="alert">
           <div>
             <p className="status-title">We couldn't generate this plan.</p>
-            {stepByKey(job.progress?.step) && (
-              <p>Stopped during the {stepByKey(job.progress.step).agent} step.</p>
-            )}
+            <FailedStep progress={job.progress} steps={PLAN_STEPS} />
             <p className="muted">{job.result?.error || 'Something went wrong in the agents.'}</p>
           </div>
-          <button type="button" className="primary" onClick={start}>
+          <button type="button" className="primary" onClick={() => start()}>
             Try again
           </button>
         </section>
@@ -133,7 +99,7 @@ export function IdeaBoardPage() {
             <p className="muted">
               Your week, generated {new Date(job.updatedAt).toLocaleString()}
             </p>
-            <button type="button" onClick={start}>
+            <button type="button" onClick={() => start()}>
               Generate a new week
             </button>
           </div>

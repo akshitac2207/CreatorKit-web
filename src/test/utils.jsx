@@ -48,7 +48,7 @@ export function requestBody(fetchMock, call = 0) {
 export function mockRoutes(routes) {
   const fn = vi.fn(async (url, options = {}) => {
     const method = options.method ?? 'GET'
-    const body = options.body ? JSON.parse(options.body) : undefined
+    const body = typeof options.body === 'string' ? JSON.parse(options.body) : options.body
     for (const [m, pattern, respond] of [...routes].reverse()) {
       const matches = typeof pattern === 'string' ? url.startsWith(pattern) : pattern.test(url)
       if (m === method && matches) return respond(url, body)

@@ -14,7 +14,7 @@ import {
 const calendarLink = (date) => `/calendar?week=${toDateInput(startOfWeek(date))}`
 
 // Schedules a finished plan: day N goes on start date + N-1, all at the same time.
-export function AddToCalendar({ posts }) {
+export function AddToCalendar({ posts, label = 'Add week to calendar' }) {
   const { withAuth } = useAuth()
   const [open, setOpen] = useState(false)
   const [startDate, setStartDate] = useState(() => toDateInput(addDays(new Date(), 1)))
@@ -65,7 +65,7 @@ export function AddToCalendar({ posts }) {
   if (!open) {
     return (
       <button type="button" className="primary" onClick={() => setOpen(true)} disabled={!schedulable.length}>
-        Add week to calendar
+        {label}
       </button>
     )
   }
