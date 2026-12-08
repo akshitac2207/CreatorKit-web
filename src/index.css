@@ -389,3 +389,229 @@ a {
   background: var(--chip-on);
   font-size: 0.85rem;
 }
+
+/* Calendar */
+select,
+textarea {
+  font: inherit;
+  padding: 10px 12px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.success {
+  margin: 0;
+}
+
+.schedule-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.schedule-form .error {
+  flex-basis: 100%;
+}
+
+.week-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.day-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 160px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.day-column.today {
+  border-color: var(--accent);
+}
+
+.day-column h2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.today-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.day-column ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty-day {
+  font-size: 0.85rem;
+}
+
+.entry-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+  background: var(--bg);
+}
+
+.entry-card:hover {
+  border-color: var(--accent);
+}
+
+.entry-time {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.entry-idea {
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.entry-hook,
+.entry-reminder {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--chip-on);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .week-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .day-column {
+    min-height: 0;
+  }
+}
+
+.reminders {
+  padding: 16px;
+  background: var(--chip-on);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+}
+
+.page .reminders {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 16px;
+}
+
+.reminders h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.reminders ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reminders li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.reminders p {
+  margin: 0;
+}
+
+.reminder-title {
+  font-weight: 600;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgb(0 0 0 / 45%);
+}
+
+.modal {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.modal h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+button.danger {
+  color: var(--error);
+  border-color: var(--error);
+}

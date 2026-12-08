@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
 import { platformLabel } from './platforms.js'
+import { DueReminders } from '../calendar/DueReminders.jsx'
 
 export function HomePage() {
   const { user, logout } = useAuth()
@@ -25,6 +26,9 @@ export function HomePage() {
           <Link className="button primary" to="/ideas">
             Plan my week
           </Link>
+          <Link className="button" to="/calendar">
+            Calendar
+          </Link>
           <Link className="button" to="/onboarding">
             Edit profile
           </Link>
@@ -33,6 +37,7 @@ export function HomePage() {
           </button>
         </div>
       </section>
+      <DueReminders />
     </main>
   )
 }

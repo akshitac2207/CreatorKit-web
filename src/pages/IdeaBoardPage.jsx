@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
 import { usePlanJob } from '../jobs/usePlanJob.js'
 import { PostCard } from './PostCard.jsx'
+import { AddToCalendar } from '../calendar/AddToCalendar.jsx'
 
 const PROGRESS = {
   starting: 'Creating your plan…',
@@ -45,6 +46,9 @@ export function IdeaBoardPage() {
         <nav className="actions">
           <Link className="button" to="/home">
             Home
+          </Link>
+          <Link className="button" to="/calendar">
+            Calendar
           </Link>
           <Link className="button" to="/onboarding">
             Edit profile
@@ -106,6 +110,7 @@ export function IdeaBoardPage() {
               Generate a new week
             </button>
           </div>
+          <AddToCalendar key={job.id} posts={posts} />
           <section className="board-grid" aria-label="This week's posts">
             {posts.map((post) => (
               <PostCard key={post.postId ?? post.day} post={post} />

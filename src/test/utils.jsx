@@ -42,3 +42,24 @@ export function mockFetch(...responses) {
 export function requestBody(fetchMock, call = 0) {
   return JSON.parse(fetchMock.mock.calls[call][1].body)
 }
+
+// Stubs fetch with routes: [[method, pathPrefix or RegExp, (url, body) => response], ...].
+// Later routes win, so tests can override defaults. Unmatched requests fail loudly.
+export function mockRoutes(routes) {
+  const fn = vi.fn(async (url, options = {}) => {
+    const method = options.method ?? 'GET'
+    const body = options.body ? JSON.parse(options.body) : undefined
+    for (const [m, pattern, respond] of [...routes].reverse()) {
+      const matches = typeof pattern === 'string' ? url.startsWith(pattern) : pattern.test(url)
+      if (m === method && matches) return respond(url, body)
+    }
+    throw new Error(`Unexpected request ${method} ${url}`)
+  })
+  vi.stubGlobal('fetch', fn)
+  return fn
+}
+
+export const callsTo = (fetchMock, method, prefix) =>
+  fetchMock.mock.calls.filter(
+    ([url, options = {}]) => (options.method ?? 'GET') === method && url.startsWith(prefix),
+  )

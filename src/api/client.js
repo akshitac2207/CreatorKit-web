@@ -44,3 +44,20 @@ export const createPlanJob = (token) =>
   request('/jobs', { method: 'POST', body: { type: 'plan' }, token })
 
 export const getJob = (token, id) => request(`/jobs/${encodeURIComponent(id)}`, { token })
+
+export const scheduleEntries = (token, entries) =>
+  request('/calendar', { method: 'POST', body: { entries }, token })
+
+export const listCalendar = (token, from, to) =>
+  request(
+    `/calendar?from=${encodeURIComponent(from.toISOString())}&to=${encodeURIComponent(to.toISOString())}`,
+    { token },
+  )
+
+export const listDueReminders = (token) => request('/calendar/due', { token })
+
+export const updateEntry = (token, id, changes) =>
+  request(`/calendar/${encodeURIComponent(id)}`, { method: 'PATCH', body: changes, token })
+
+export const deleteEntry = (token, id) =>
+  request(`/calendar/${encodeURIComponent(id)}`, { method: 'DELETE', token })

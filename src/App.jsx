@@ -5,6 +5,7 @@ import { LoginPage } from './pages/LoginPage.jsx'
 import { OnboardingPage } from './pages/OnboardingPage.jsx'
 import { HomePage } from './pages/HomePage.jsx'
 import { IdeaBoardPage } from './pages/IdeaBoardPage.jsx'
+import { CalendarPage } from './pages/CalendarPage.jsx'
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
       <Route element={<RequireAuth />}>
         <Route path="/onboarding" element={<OnboardingPage />} />
         <Route path="/home" element={<HomePage />} />
+        <Route path="/calendar" element={<CalendarPage />} />
         <Route element={<RequireProfile />}>
           <Route path="/ideas" element={<IdeaBoardPage />} />
         </Route>

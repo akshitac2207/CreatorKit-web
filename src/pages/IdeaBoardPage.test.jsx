@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { timing } from '../jobs/usePlanJob.js'
 import { STORAGE_KEY } from '../auth/storage.js'
-import { fullUser, jsonResponse, newUser, renderApp } from '../test/utils.jsx'
+import { callsTo, fullUser, jsonResponse, mockRoutes, newUser, renderApp } from '../test/utils.jsx'
+import { fromInputs } from '../calendar/dates.js'
 
 const auth = { token: 'tok', user: fullUser }
 const JOB_KEY = `creatorkit.planJob.${fullUser.id}`
@@ -172,5 +173,61 @@ describe('IdeaBoardPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Generate my week' }))
     expect((await screen.findByRole('alert')).textContent).toBe('Set a niche and goal in your profile first')
     expect(screen.getByRole('button', { name: 'Generate my week' })).toBeTruthy()
+  })
+})
+
+describe('Add week to calendar', () => {
+  const doneJob = () => jsonResponse(200, { job: job('done', { result: { posts } }) })
+
+  async function openForm(extraRoutes = []) {
+    localStorage.setItem(JOB_KEY, 'job1')
+    const fetch = mockRoutes([
+      ['GET', '/api/jobs/', doneJob],
+      ['POST', '/api/calendar', () => jsonResponse(201, { entries: [] })],
+      ...extraRoutes,
+    ])
+    renderApp('/ideas', { auth })
+    fireEvent.click(await screen.findByRole('button', { name: 'Add week to calendar' }))
+    fireEvent.change(screen.getByLabelText('Start date'), { target: { value: '2027-01-04' } })
+    fireEvent.change(screen.getByLabelText('Posting time'), { target: { value: '08:30' } })
+    fireEvent.change(screen.getByLabelText('Reminder'), { target: { value: '15' } })
+    return fetch
+  }
+
+  test('schedules day N on start date + N-1 at the chosen time, with reminders', async () => {
+    const fetch = await openForm()
+    fireEvent.click(screen.getByRole('button', { name: 'Add 7 posts' }))
+
+    const status = await screen.findByText(/Added 7 posts to your calendar/)
+    expect(within(status).getByRole('link', { name: 'Open calendar' }).getAttribute('href')).toBe(
+      '/calendar?week=2027-01-04',
+    )
+
+    const { entries } = JSON.parse(callsTo(fetch, 'POST', '/api/calendar')[0][1].body)
+    expect(entries).toHaveLength(7)
+    const day3 = entries.find((e) => e.postId === 'p3')
+    expect(day3.scheduledAt).toBe(fromInputs('2027-01-06', '08:30').toISOString())
+    expect(day3.reminderAt).toBe(fromInputs('2027-01-06', '08:15').toISOString())
+  })
+
+  test('says so when the week is already on the calendar', async () => {
+    await openForm([
+      ['POST', '/api/calendar', () => jsonResponse(409, { error: 'Some of these posts are already on your calendar' })],
+    ])
+    fireEvent.click(screen.getByRole('button', { name: 'Add 7 posts' }))
+
+    const alert = await screen.findByRole('alert')
+    expect(alert.textContent).toContain('already on your calendar')
+    expect(within(alert).getByRole('link', { name: 'Open calendar' })).toBeTruthy()
+  })
+
+  test('no reminder sends no reminderAt', async () => {
+    const fetch = await openForm()
+    fireEvent.change(screen.getByLabelText('Reminder'), { target: { value: '0' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Add 7 posts' }))
+
+    await screen.findByText(/Added 7 posts/)
+    const { entries } = JSON.parse(callsTo(fetch, 'POST', '/api/calendar')[0][1].body)
+    expect(entries.every((e) => !('reminderAt' in e))).toBe(true)
   })
 })
