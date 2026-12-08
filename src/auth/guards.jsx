@@ -7,6 +7,12 @@ export function RequireAuth() {
   return token ? <Outlet /> : <Navigate to="/login" replace />
 }
 
+// Screens that need a saved niche and goal (the API rejects plan jobs without them).
+export function RequireProfile() {
+  const { user } = useAuth()
+  return user?.niche && user?.goal ? <Outlet /> : <Navigate to="/onboarding" replace />
+}
+
 export function GuestOnly() {
   const { token, user } = useAuth()
   return token ? <Navigate to={nextPath(user)} replace /> : <Outlet />

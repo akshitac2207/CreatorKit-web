@@ -1,0 +1,176 @@
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { timing } from '../jobs/usePlanJob.js'
+import { STORAGE_KEY } from '../auth/storage.js'
+import { fullUser, jsonResponse, newUser, renderApp } from '../test/utils.jsx'
+
+const auth = { token: 'tok', user: fullUser }
+const JOB_KEY = `creatorkit.planJob.${fullUser.id}`
+
+const posts = Array.from({ length: 7 }, (_, i) => ({
+  day: 7 - i, // out of order on purpose; the board sorts by day
+  platform: i % 2 ? 'instagram' : 'tiktok',
+  idea: `Idea for day ${7 - i}`,
+  hook: `Hook ${7 - i}`,
+  script: `Script ${7 - i}`,
+  call_to_action: 'Follow for more',
+  caption: `Caption ${7 - i}`,
+  hashtags: ['#fitness', '#homeworkout'],
+  postId: `p${7 - i}`,
+}))
+
+const job = (status, extra = {}) => ({
+  id: 'job1',
+  type: 'plan',
+  status,
+  input: {},
+  result: null,
+  createdAt: '2026-12-08T10:00:00.000Z',
+  updatedAt: '2026-12-08T10:00:30.000Z',
+  ...extra,
+})
+
+// Answers POST /api/jobs and GET /api/jobs/:id; GETs walk through `statuses` in order.
+function mockJobsApi({ create = jsonResponse(201, { job: job('queued') }), statuses = [] } = {}) {
+  const gets = [...statuses]
+  const fetch = vi.fn(async (url, options = {}) => {
+    if (url === '/api/jobs' && options.method === 'POST') return create
+    if (url.startsWith('/api/jobs/')) {
+      const next = gets.length > 1 ? gets.shift() : gets[0]
+      return typeof next === 'function' ? next() : next
+    }
+    throw new Error(`Unexpected request ${options.method ?? 'GET'} ${url}`)
+  })
+  vi.stubGlobal('fetch', fetch)
+  return fetch
+}
+
+const calls = (fetch, method) =>
+  fetch.mock.calls.filter(([, options = {}]) => (options.method ?? 'GET') === method)
+
+let saved
+beforeEach(() => {
+  saved = { ...timing }
+  Object.assign(timing, { pollMs: 5, slowAfterMs: 60_000, maxPollFailures: 3 })
+})
+afterEach(() => Object.assign(timing, saved))
+
+describe('IdeaBoardPage', () => {
+  test('a user without a niche and goal is sent to onboarding', () => {
+    renderApp('/ideas', { auth: { token: 'tok', user: newUser } })
+    expect(screen.getByRole('heading', { name: 'Tell us about your content' })).toBeTruthy()
+  })
+
+  test('home links to the idea board', () => {
+    renderApp('/home', { auth })
+    fireEvent.click(screen.getByRole('link', { name: 'Plan my week' }))
+    expect(screen.getByRole('heading', { name: 'Idea board' })).toBeTruthy()
+  })
+
+  test('generates a week: creates a plan job, polls it and shows the posts by day', async () => {
+    const fetch = mockJobsApi({
+      statuses: [
+        jsonResponse(200, { job: job('queued') }),
+        jsonResponse(200, { job: job('running') }),
+        jsonResponse(200, { job: job('done', { result: { posts } }) }),
+      ],
+    })
+    renderApp('/ideas', { auth })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Generate my week' }))
+    expect(await screen.findByRole('status')).toBeTruthy()
+
+    const board = await screen.findByRole('region', { name: "This week's posts" })
+    const cards = within(board).getAllByRole('article')
+    expect(cards).toHaveLength(7)
+    expect(within(cards[0]).getByText('Day 1')).toBeTruthy()
+    expect(within(cards[0]).getByRole('heading').textContent).toBe('Idea for day 1')
+    expect(within(cards[0]).getByText('“Hook 1”')).toBeTruthy()
+    expect(within(cards[0]).getByText('Caption 1')).toBeTruthy()
+
+    const [[url, options]] = calls(fetch, 'POST')
+    expect(url).toBe('/api/jobs')
+    expect(JSON.parse(options.body)).toEqual({ type: 'plan' })
+    expect(options.headers.Authorization).toBe('Bearer tok')
+    expect(calls(fetch, 'GET').length).toBeGreaterThanOrEqual(3)
+    expect(localStorage.getItem(JOB_KEY)).toBe('job1')
+  })
+
+  test('shows the latest plan again after a reload without creating a job', async () => {
+    localStorage.setItem(JOB_KEY, 'job1')
+    const fetch = mockJobsApi({ statuses: [jsonResponse(200, { job: job('done', { result: { posts } }) })] })
+    renderApp('/ideas', { auth })
+
+    expect(await screen.findAllByRole('article')).toHaveLength(7)
+    expect(calls(fetch, 'POST')).toHaveLength(0)
+    expect(fetch.mock.calls[0][0]).toBe('/api/jobs/job1')
+  })
+
+  test('forgets a remembered job that no longer exists', async () => {
+    localStorage.setItem(JOB_KEY, 'gone')
+    mockJobsApi({ statuses: [jsonResponse(404, { error: 'Job not found' })] })
+    renderApp('/ideas', { auth })
+
+    expect(await screen.findByRole('button', { name: 'Generate my week' })).toBeTruthy()
+    expect(localStorage.getItem(JOB_KEY)).toBeNull()
+  })
+
+  test('a failed job shows the reason and can be retried', async () => {
+    localStorage.setItem(JOB_KEY, 'job1')
+    const fetch = mockJobsApi({
+      create: jsonResponse(201, { job: job('queued', { id: 'job2' }) }),
+      statuses: [jsonResponse(200, { job: job('failed', { result: { error: 'APIError: quota exceeded' } }) })],
+    })
+    renderApp('/ideas', { auth })
+
+    const alert = await screen.findByRole('alert')
+    expect(alert.textContent).toContain('APIError: quota exceeded')
+
+    fireEvent.click(within(alert).getByRole('button', { name: 'Try again' }))
+    await waitFor(() => expect(calls(fetch, 'POST')).toHaveLength(1))
+    await waitFor(() => expect(localStorage.getItem(JOB_KEY)).toBe('job2'))
+  })
+
+  test('says so when a job stays queued for a long time', async () => {
+    timing.slowAfterMs = 30
+    localStorage.setItem(JOB_KEY, 'job1')
+    mockJobsApi({ statuses: [jsonResponse(200, { job: job('queued') })] })
+    renderApp('/ideas', { auth })
+
+    expect(await screen.findByText(/Is it running\?/)).toBeTruthy()
+  })
+
+  test('stops polling after repeated network errors and lets the user check again', async () => {
+    localStorage.setItem(JOB_KEY, 'job1')
+    const down = () => Promise.reject(new TypeError('Failed to fetch'))
+    const fetch = mockJobsApi({
+      statuses: [down, down, down, jsonResponse(200, { job: job('done', { result: { posts } }) })],
+    })
+    renderApp('/ideas', { auth })
+
+    const alert = await screen.findByRole('alert')
+    expect(alert.textContent).toContain('Lost touch with the server')
+    expect(calls(fetch, 'GET')).toHaveLength(3)
+
+    fireEvent.click(within(alert).getByRole('button', { name: 'Check again' }))
+    expect(await screen.findAllByRole('article')).toHaveLength(7)
+  })
+
+  test('an expired token while creating a job signs the user out', async () => {
+    mockJobsApi({ create: jsonResponse(401, { error: 'Unauthorized' }) })
+    renderApp('/ideas', { auth })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Generate my week' }))
+    expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeTruthy()
+    expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
+  })
+
+  test('shows the API error when a job cannot be created', async () => {
+    mockJobsApi({ create: jsonResponse(400, { error: 'Set a niche and goal in your profile first' }) })
+    renderApp('/ideas', { auth })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Generate my week' }))
+    expect((await screen.findByRole('alert')).textContent).toBe('Set a niche and goal in your profile first')
+    expect(screen.getByRole('button', { name: 'Generate my week' })).toBeTruthy()
+  })
+})

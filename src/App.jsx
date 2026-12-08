@@ -1,9 +1,10 @@
 import { Route, Routes } from 'react-router-dom'
-import { DefaultRedirect, GuestOnly, RequireAuth } from './auth/guards.jsx'
+import { DefaultRedirect, GuestOnly, RequireAuth, RequireProfile } from './auth/guards.jsx'
 import { RegisterPage } from './pages/RegisterPage.jsx'
 import { LoginPage } from './pages/LoginPage.jsx'
 import { OnboardingPage } from './pages/OnboardingPage.jsx'
 import { HomePage } from './pages/HomePage.jsx'
+import { IdeaBoardPage } from './pages/IdeaBoardPage.jsx'
 
 export default function App() {
   return (
@@ -15,6 +16,9 @@ export default function App() {
       <Route element={<RequireAuth />}>
         <Route path="/onboarding" element={<OnboardingPage />} />
         <Route path="/home" element={<HomePage />} />
+        <Route element={<RequireProfile />}>
+          <Route path="/ideas" element={<IdeaBoardPage />} />
+        </Route>
       </Route>
       <Route path="*" element={<DefaultRedirect />} />
     </Routes>

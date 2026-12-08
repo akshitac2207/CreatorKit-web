@@ -39,3 +39,8 @@ export const login = (email, password) =>
 
 export const updateProfile = (token, profile) =>
   request('/profile', { method: 'PUT', body: profile, token })
+
+export const createPlanJob = (token) =>
+  request('/jobs', { method: 'POST', body: { type: 'plan' }, token })
+
+export const getJob = (token, id) => request(`/jobs/${encodeURIComponent(id)}`, { token })

@@ -22,6 +22,9 @@ export function HomePage() {
         </dl>
 
         <div className="actions">
+          <Link className="button primary" to="/ideas">
+            Plan my week
+          </Link>
           <Link className="button" to="/onboarding">
             Edit profile
           </Link>

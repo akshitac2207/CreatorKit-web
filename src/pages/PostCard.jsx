@@ -1,0 +1,34 @@
+import { platformLabel } from './platforms.js'
+
+export function PostCard({ post }) {
+  return (
+    <article className="post-card">
+      <p className="post-meta">
+        <span className="day">Day {post.day}</span>
+        <span className="platform">{platformLabel(post.platform)}</span>
+      </p>
+      <h2>{post.idea}</h2>
+      <p className="hook">“{post.hook}”</p>
+
+      <details>
+        <summary>Script, caption and hashtags</summary>
+        <dl className="post-details">
+          <dt>Script</dt>
+          <dd className="script">{post.script}</dd>
+          <dt>Call to action</dt>
+          <dd>{post.call_to_action}</dd>
+          <dt>Caption</dt>
+          <dd>{post.caption}</dd>
+          <dt>Hashtags</dt>
+          <dd>
+            <ul className="hashtags">
+              {post.hashtags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          </dd>
+        </dl>
+      </details>
+    </article>
+  )
+}

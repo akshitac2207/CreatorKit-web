@@ -5,6 +5,7 @@ import { loadAuth, saveAuth } from './storage.js'
 
 export function AuthProvider({ children }) {
   const [auth, setAuthState] = useState(loadAuth)
+  const token = auth?.token ?? null
 
   const setAuth = useCallback((next) => {
     saveAuth(next)
@@ -31,24 +32,33 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(() => setAuth(null), [setAuth])
 
-  const saveProfile = useCallback(
-    async (profile) => {
+  // Runs an authenticated API call. An expired or revoked token (401) drops the session,
+  // so the route guards send the user to /login. Depends only on the token, so it stays
+  // stable when the profile changes.
+  const withAuth = useCallback(
+    async (call) => {
       try {
-        const { user } = await api.updateProfile(auth?.token, profile)
-        setAuth({ token: auth.token, user })
-        return user
+        return await call(token)
       } catch (err) {
-        // Expired or revoked token: drop the session so the guards send the user to /login.
         if (err.status === 401) setAuth(null)
         throw err
       }
     },
-    [auth, setAuth],
+    [token, setAuth],
+  )
+
+  const saveProfile = useCallback(
+    async (profile) => {
+      const { user } = await withAuth((t) => api.updateProfile(t, profile))
+      setAuth({ token, user })
+      return user
+    },
+    [withAuth, setAuth, token],
   )
 
   const value = useMemo(
-    () => ({ token: auth?.token ?? null, user: auth?.user ?? null, register, login, logout, saveProfile }),
-    [auth, register, login, logout, saveProfile],
+    () => ({ token, user: auth?.user ?? null, register, login, logout, saveProfile, withAuth }),
+    [token, auth, register, login, logout, saveProfile, withAuth],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
