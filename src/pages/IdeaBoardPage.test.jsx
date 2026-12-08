@@ -231,3 +231,64 @@ describe('Add week to calendar', () => {
     expect(entries.every((e) => !('reminderAt' in e))).toBe(true)
   })
 })
+
+describe('Per-agent progress', () => {
+  const steps = () => within(screen.getByRole('list', { name: 'Agent progress' })).getAllByRole('listitem')
+  const progress = (step, completed) => ({ progress: { step, completed } })
+
+  test('walks through the three agents as the job reports progress', async () => {
+    localStorage.setItem(JOB_KEY, 'job1')
+    const responses = [
+      job('queued'),
+      job('running', progress('trend-scout', [])),
+      job('running', progress('script-writer', ['trend-scout'])),
+      job('running', progress('caption', ['trend-scout', 'script-writer'])),
+    ]
+    let current = 0
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, { job: responses[current] })))
+    renderApp('/ideas', { auth })
+
+    await screen.findByText('Queued. Waiting for the agents to start…')
+    expect(steps().map((li) => li.textContent)).toEqual([
+      '1Trend-scout · Finding 7 post ideas (waiting)',
+      '2Script-writer · Writing hooks and scripts (waiting)',
+      '3Caption agent · Writing captions and hashtags (waiting)',
+    ])
+
+    current = 1
+    await screen.findByText('Trend-scout is working…')
+    expect(steps()[0].className).toContain('active')
+
+    current = 2
+    await screen.findByText('Script-writer is working…')
+    expect(steps().map((li) => li.className.split(' ')[1])).toEqual(['done', 'active', 'pending'])
+    expect(steps()[0].textContent).toContain('✓')
+
+    current = 3
+    await screen.findByText('Caption agent is working…')
+    expect(steps().map((li) => li.className.split(' ')[1])).toEqual(['done', 'done', 'active'])
+    expect(steps()[2].textContent).toContain('(working now)')
+  })
+
+  test('a running job without progress still shows the steps', async () => {
+    localStorage.setItem(JOB_KEY, 'job1')
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, { job: job('running') })))
+    renderApp('/ideas', { auth })
+
+    await screen.findByText('Writing your week…')
+    expect(steps()).toHaveLength(3)
+  })
+
+  test('a failed job says which agent stopped', async () => {
+    localStorage.setItem(JOB_KEY, 'job1')
+    const failed = job('failed', {
+      result: { error: 'RuntimeError: model overloaded' },
+      ...progress('script-writer', ['trend-scout']),
+    })
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, { job: failed })))
+    renderApp('/ideas', { auth })
+
+    expect(await screen.findByText('Stopped during the Script-writer step.')).toBeTruthy()
+    expect(screen.getByText('RuntimeError: model overloaded')).toBeTruthy()
+  })
+})

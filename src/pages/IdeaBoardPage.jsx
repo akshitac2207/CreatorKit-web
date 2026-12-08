@@ -3,25 +3,49 @@ import { useAuth } from '../auth/useAuth.js'
 import { usePlanJob } from '../jobs/usePlanJob.js'
 import { PostCard } from './PostCard.jsx'
 import { AddToCalendar } from '../calendar/AddToCalendar.jsx'
+import { stepByKey, stepStates } from '../jobs/planSteps.js'
 
-const PROGRESS = {
-  starting: 'Creating your plan…',
-  queued: 'Queued. Waiting for the agents to start…',
-  running: 'Writing your week: ideas, hooks, scripts and captions…',
+const STATE_LABEL = { done: 'done', active: 'working now', pending: 'waiting' }
+
+function AgentSteps({ progress }) {
+  return (
+    <ol className="agent-steps" aria-label="Agent progress">
+      {stepStates(progress).map((step, i) => (
+        <li key={step.key} className={`agent-step ${step.state}`}>
+          <span className="step-marker" aria-hidden="true">
+            {step.state === 'done' ? '✓' : i + 1}
+          </span>
+          <span>
+            <span className="step-agent">{step.agent}</span>
+            <span className="muted"> · {step.task}</span>
+            <span className="visually-hidden"> ({STATE_LABEL[step.state]})</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  )
 }
 
-function Progress({ phase, slow }) {
+function progressTitle(phase, progress) {
+  if (phase === 'starting') return 'Creating your plan…'
+  if (phase === 'queued') return 'Queued. Waiting for the agents to start…'
+  const active = stepByKey(progress?.step)
+  return active ? `${active.agent} is working…` : 'Writing your week…'
+}
+
+function Progress({ phase, progress, slow }) {
   return (
-    <section className="status-panel" role="status" aria-live="polite">
-      <span className="spinner" aria-hidden="true" />
-      <div>
-        <p className="status-title">{PROGRESS[phase]}</p>
-        <p className="muted">
-          {slow
-            ? 'Still waiting for the agents service to pick this up. Is it running?'
-            : 'This usually takes under a minute. You can leave this page and come back.'}
-        </p>
+    <section className="status-panel progress-panel" role="status" aria-live="polite">
+      <div className="progress-head">
+        <span className="spinner" aria-hidden="true" />
+        <p className="status-title">{progressTitle(phase, progress)}</p>
       </div>
+      {phase !== 'starting' && <AgentSteps progress={progress} />}
+      <p className="muted">
+        {slow
+          ? 'Still waiting for the agents service to pick this up. Is it running?'
+          : 'This usually takes under a minute. You can leave this page and come back.'}
+      </p>
     </section>
   )
 }
@@ -86,12 +110,15 @@ export function IdeaBoardPage() {
         </section>
       )}
 
-      {busy && !pollFailed && <Progress phase={phase} slow={slow} />}
+      {busy && !pollFailed && <Progress phase={phase} progress={job?.progress} slow={slow} />}
 
       {phase === 'failed' && (
         <section className="status-panel failed" role="alert">
           <div>
             <p className="status-title">We couldn't generate this plan.</p>
+            {stepByKey(job.progress?.step) && (
+              <p>Stopped during the {stepByKey(job.progress.step).agent} step.</p>
+            )}
             <p className="muted">{job.result?.error || 'Something went wrong in the agents.'}</p>
           </div>
           <button type="button" className="primary" onClick={start}>

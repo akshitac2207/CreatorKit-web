@@ -615,3 +615,74 @@ button.danger {
   color: var(--error);
   border-color: var(--error);
 }
+
+/* Per-agent progress on the idea board */
+.progress-panel {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.progress-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agent-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.agent-step.pending {
+  opacity: 0.6;
+}
+
+.step-marker {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.agent-step.active .step-marker {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.agent-step.done .step-marker {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.agent-step.active .step-agent {
+  color: var(--accent);
+}
+
+.step-agent {
+  font-weight: 600;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
