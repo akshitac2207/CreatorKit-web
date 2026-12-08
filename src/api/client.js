@@ -1,0 +1,41 @@
+const BASE_URL = import.meta.env.VITE_API_URL || '/api'
+
+export class ApiError extends Error {
+  constructor(status, message) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+  }
+}
+
+export async function request(path, { method = 'GET', body, token } = {}) {
+  const headers = {}
+  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  if (token) headers.Authorization = `Bearer ${token}`
+
+  let res
+  try {
+    res = await fetch(`${BASE_URL}${path}`, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+  } catch {
+    throw new ApiError(0, "Can't reach the server. Check your connection and try again.")
+  }
+
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    throw new ApiError(res.status, data.error || `Request failed (${res.status})`)
+  }
+  return data
+}
+
+export const register = (email, password) =>
+  request('/auth/register', { method: 'POST', body: { email, password } })
+
+export const login = (email, password) =>
+  request('/auth/login', { method: 'POST', body: { email, password } })
+
+export const updateProfile = (token, profile) =>
+  request('/profile', { method: 'PUT', body: profile, token })
