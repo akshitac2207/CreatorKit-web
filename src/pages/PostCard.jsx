@@ -22,6 +22,18 @@ export function PostCard({ post, label = `Day ${post.day}` }) {
           <dd>{post.call_to_action}</dd>
           <dt>Caption</dt>
           <dd>{post.caption}</dd>
+          {post.thumbnail_ideas?.length > 0 && (
+            <>
+              <dt>Thumbnail text</dt>
+              <dd>
+                <ul className="thumbnail-ideas">
+                  {post.thumbnail_ideas.map((idea) => (
+                    <li key={idea}>{idea}</li>
+                  ))}
+                </ul>
+              </dd>
+            </>
+          )}
           <dt>Hashtags</dt>
           <dd>
             <ul className="hashtags">

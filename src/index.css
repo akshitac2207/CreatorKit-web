@@ -745,3 +745,23 @@ ul.chips {
   color: var(--error);
   font-size: 0.85rem;
 }
+
+/* Thumbnail text ideas on post cards */
+.thumbnail-ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumbnail-ideas li {
+  padding: 2px 8px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}

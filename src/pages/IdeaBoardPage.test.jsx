@@ -303,3 +303,24 @@ test('post cards flag avoided words the agents used', async () => {
   expect(within(cards[1]).getByText('Uses avoided words: hustle, grind')).toBeTruthy()
   expect(within(cards[0]).queryByText(/Uses avoided words/)).toBeNull()
 })
+
+test('post cards show thumbnail text ideas under the caption', async () => {
+  localStorage.setItem(JOB_KEY, 'job1')
+  const withThumbs = posts.map((p) =>
+    p.day === 1 ? { ...p, thumbnail_ideas: ['5 minutes. That is it.', 'Start here', 'Save this'] } : p,
+  )
+  vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, { job: job('done', { result: { posts: withThumbs } }) })))
+  renderApp('/ideas', { auth })
+
+  const cards = within(await screen.findByRole('region', { name: "This week's posts" })).getAllByRole('article')
+  const terms = [...cards[0].querySelectorAll('dt')].map((dt) => dt.textContent)
+  expect(terms.indexOf('Thumbnail text')).toBe(terms.indexOf('Caption') + 1)
+  const list = cards[0].querySelector('.thumbnail-ideas')
+  expect(within(list).getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+    '5 minutes. That is it.',
+    'Start here',
+    'Save this',
+  ])
+  // Posts without ideas (e.g. older jobs) show no thumbnail section.
+  expect(within(cards[1]).queryByText('Thumbnail text')).toBeNull()
+})
