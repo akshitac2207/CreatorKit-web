@@ -292,3 +292,14 @@ describe('Per-agent progress', () => {
     expect(screen.getByText('RuntimeError: model overloaded')).toBeTruthy()
   })
 })
+
+test('post cards flag avoided words the agents used', async () => {
+  localStorage.setItem(JOB_KEY, 'job1')
+  const flagged = posts.map((p) => (p.day === 2 ? { ...p, voice_warnings: ['hustle', 'grind'] } : p))
+  vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, { job: job('done', { result: { posts: flagged } }) })))
+  renderApp('/ideas', { auth })
+
+  const cards = within(await screen.findByRole('region', { name: "This week's posts" })).getAllByRole('article')
+  expect(within(cards[1]).getByText('Uses avoided words: hustle, grind')).toBeTruthy()
+  expect(within(cards[0]).queryByText(/Uses avoided words/)).toBeNull()
+})

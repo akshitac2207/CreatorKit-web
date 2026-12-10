@@ -162,6 +162,9 @@ export function RepurposePage() {
           <Link className="button" to="/calendar">
             Calendar
           </Link>
+          <Link className="button" to="/settings/voice">
+            Brand voice
+          </Link>
         </nav>
       </header>
 

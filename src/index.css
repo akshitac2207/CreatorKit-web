@@ -713,3 +713,35 @@ button.danger {
 .count-field {
   max-width: 180px;
 }
+
+/* Brand voice */
+ul.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.word-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 6px;
+  border: 1px solid var(--border);
+  background: var(--chip-on);
+}
+
+.chip-remove {
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  line-height: 1.2;
+}
+
+.voice-warning {
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--error);
+  border-radius: 8px;
+  color: var(--error);
+  font-size: 0.85rem;
+}

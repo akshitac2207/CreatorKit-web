@@ -32,6 +32,9 @@ export function HomePage() {
           <Link className="button" to="/calendar">
             Calendar
           </Link>
+          <Link className="button" to="/settings/voice">
+            Brand voice
+          </Link>
           <Link className="button" to="/onboarding">
             Edit profile
           </Link>

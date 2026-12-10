@@ -89,3 +89,8 @@ export async function uploadFile(token, upload, file) {
     throw new ApiError(direct ? 0 : res.status, data.error || `Upload failed (${res.status})`)
   }
 }
+
+export const getVoice = (token) => request('/profile/voice', { token })
+
+export const saveVoice = (token, voice) =>
+  request('/profile/voice', { method: 'PUT', body: voice, token })
