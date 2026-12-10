@@ -35,6 +35,9 @@ export function HomePage() {
           <Link className="button" to="/analytics">
             Analytics
           </Link>
+          <Link className="button" to="/review">
+            Weekly review
+          </Link>
           <Link className="button" to="/settings/voice">
             Brand voice
           </Link>

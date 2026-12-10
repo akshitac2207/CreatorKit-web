@@ -108,3 +108,6 @@ export function listAnalytics(token, { postId, latest } = {}) {
 
 export const updateLog = (token, id, changes) =>
   request(`/analytics/${encodeURIComponent(id)}`, { method: 'PUT', body: changes, token })
+
+export const createReviewJob = (token) =>
+  request('/jobs', { method: 'POST', body: { type: 'review' }, token })

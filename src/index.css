@@ -851,3 +851,76 @@ ul.chips {
   font-size: 0.8rem;
   font-weight: 400;
 }
+
+/* Weekly review */
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.review h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.review-summary p {
+  margin: 0;
+}
+
+.review-summary-text {
+  margin-top: 4px !important;
+  font-size: 1.05rem;
+}
+
+.review-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.review-points ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.review-points li + li {
+  margin-top: 6px;
+}
+
+.suggestions {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestion h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.suggestion p {
+  margin: 0 0 6px;
+}
+
+.suggestion .evidence {
+  font-variant-numeric: tabular-nums;
+}
+
+.post-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-chips li {
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}

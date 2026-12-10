@@ -43,6 +43,9 @@ export function AnalyticsPage() {
           <Link className="button" to="/calendar">
             Calendar
           </Link>
+          <Link className="button" to="/review">
+            Weekly review
+          </Link>
         </nav>
       </header>
 
