@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import * as api from '../api/client.js'
 import { useAuth } from '../auth/useAuth.js'
+import { ResultsPanel } from './ResultsPanel.jsx'
 import { REMINDER_OPTIONS, fromInputs, reminderFor, toDateInput, toTimeInput } from './dates.js'
 
 const CUSTOM = 'custom'
@@ -14,7 +15,7 @@ function reminderChoice(entry) {
 const parseHashtags = (text) => text.split(/[\s,]+/).filter(Boolean)
 
 // Edit panel for one calendar entry: move it, edit the post, set a reminder, mark published.
-export function EntryEditor({ entry, onClose, onSaved, onDeleted }) {
+export function EntryEditor({ entry, onClose, onSaved, onDeleted, onChanged }) {
   const { withAuth } = useAuth()
   const titleId = useId()
   const scheduled = new Date(entry.scheduledAt)
@@ -86,85 +87,89 @@ export function EntryEditor({ entry, onClose, onSaved, onDeleted }) {
 
   return (
     <div className="modal-backdrop" onClick={(e) => e.target === e.currentTarget && !pending && onClose()}>
-      <form
-        className="modal card wide"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        onSubmit={handleSave}
-        noValidate
-      >
+      <div className="modal card wide" role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <h2 id={titleId}>{entry.post.idea}</h2>
+        <form className="entry-form" onSubmit={handleSave} noValidate>
 
-        <div className="field-row">
-          <label className="field">
-            <span>Date</span>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} autoFocus />
-          </label>
-          <label className="field">
-            <span>Time</span>
-            <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
-          </label>
-          <label className="field">
-            <span>Reminder</span>
-            <select value={reminder} onChange={(e) => setReminder(e.target.value)}>
-              {REMINDER_OPTIONS.map((o) => (
-                <option key={o.minutes} value={String(o.minutes)}>
-                  {o.label}
-                </option>
-              ))}
-              {reminderChoice(entry) === CUSTOM && (
-                <option value={CUSTOM}>Keep current reminder</option>
-              )}
-            </select>
-          </label>
-        </div>
-
-        <label className="field">
-          <span>Hook</span>
-          <input value={hook} onChange={(e) => setHook(e.target.value)} maxLength={300} />
-        </label>
-        <label className="field">
-          <span>Script</span>
-          <textarea value={script} onChange={(e) => setScript(e.target.value)} rows={6} maxLength={5000} />
-        </label>
-        <label className="field">
-          <span>Caption</span>
-          <textarea value={caption} onChange={(e) => setCaption(e.target.value)} rows={3} maxLength={2200} />
-        </label>
-        <label className="field">
-          <span>Hashtags</span>
-          <input
-            value={hashtags}
-            onChange={(e) => setHashtags(e.target.value)}
-            placeholder="#homeworkout #fitness"
-          />
-        </label>
-        <label className="checkbox">
-          <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} />
-          <span>Published</span>
-        </label>
-
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
-
-        <div className="modal-actions">
-          <button type="button" className={confirmRemove ? 'danger' : ''} onClick={handleRemove} disabled={pending}>
-            {confirmRemove ? 'Confirm remove' : 'Remove from calendar'}
-          </button>
-          <div className="actions">
-            <button type="button" onClick={onClose} disabled={pending}>
-              Cancel
-            </button>
-            <button type="submit" className="primary" disabled={pending}>
-              {pending ? 'Saving…' : 'Save'}
-            </button>
+          <div className="field-row">
+            <label className="field">
+              <span>Date</span>
+              <input type="date" value={date} onChange={(e) => setDate(e.target.value)} autoFocus />
+            </label>
+            <label className="field">
+              <span>Time</span>
+              <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+            </label>
+            <label className="field">
+              <span>Reminder</span>
+              <select value={reminder} onChange={(e) => setReminder(e.target.value)}>
+                {REMINDER_OPTIONS.map((o) => (
+                  <option key={o.minutes} value={String(o.minutes)}>
+                    {o.label}
+                  </option>
+                ))}
+                {reminderChoice(entry) === CUSTOM && (
+                  <option value={CUSTOM}>Keep current reminder</option>
+                )}
+              </select>
+            </label>
           </div>
-        </div>
-      </form>
+
+          <label className="field">
+            <span>Hook</span>
+            <input value={hook} onChange={(e) => setHook(e.target.value)} maxLength={300} />
+          </label>
+          <label className="field">
+            <span>Script</span>
+            <textarea value={script} onChange={(e) => setScript(e.target.value)} rows={6} maxLength={5000} />
+          </label>
+          <label className="field">
+            <span>Caption</span>
+            <textarea value={caption} onChange={(e) => setCaption(e.target.value)} rows={3} maxLength={2200} />
+          </label>
+          <label className="field">
+            <span>Hashtags</span>
+            <input
+              value={hashtags}
+              onChange={(e) => setHashtags(e.target.value)}
+              placeholder="#homeworkout #fitness"
+            />
+          </label>
+          <label className="checkbox">
+            <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} />
+            <span>Published</span>
+          </label>
+
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <div className="modal-actions">
+            <button type="button" className={confirmRemove ? 'danger' : ''} onClick={handleRemove} disabled={pending}>
+              {confirmRemove ? 'Confirm remove' : 'Remove from calendar'}
+            </button>
+            <div className="actions">
+              <button type="button" onClick={onClose} disabled={pending}>
+                Cancel
+              </button>
+              <button type="submit" className="primary" disabled={pending}>
+                {pending ? 'Saving…' : 'Save'}
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <ResultsPanel
+          entry={entry}
+          onMarkedPosted={() => {
+            // Keep the edit form in step, so Save doesn't undo it.
+            setPublished(true)
+            onChanged?.()
+          }}
+        />
+      </div>
     </div>
   )
 }

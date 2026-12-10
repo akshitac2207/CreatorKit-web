@@ -94,3 +94,17 @@ export const getVoice = (token) => request('/profile/voice', { token })
 
 export const saveVoice = (token, voice) =>
   request('/profile/voice', { method: 'PUT', body: voice, token })
+
+export const logResults = (token, results) =>
+  request('/analytics', { method: 'POST', body: results, token })
+
+export function listAnalytics(token, { postId, latest } = {}) {
+  const query = new URLSearchParams()
+  if (postId) query.set('postId', postId)
+  if (latest) query.set('latest', 'true')
+  const qs = query.toString()
+  return request(`/analytics${qs ? `?${qs}` : ''}`, { token })
+}
+
+export const updateLog = (token, id, changes) =>
+  request(`/analytics/${encodeURIComponent(id)}`, { method: 'PUT', body: changes, token })

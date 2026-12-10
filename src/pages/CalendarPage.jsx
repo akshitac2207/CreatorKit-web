@@ -71,6 +71,9 @@ export function CalendarPage() {
           <Link className="button" to="/ideas">
             Idea board
           </Link>
+          <Link className="button" to="/analytics">
+            Analytics
+          </Link>
         </nav>
       </header>
 
@@ -148,6 +151,7 @@ export function CalendarPage() {
             setEditing(null)
             reload()
           }}
+          onChanged={reload}
           onDeleted={() => {
             setEditing(null)
             reload()

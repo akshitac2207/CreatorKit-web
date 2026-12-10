@@ -8,6 +8,7 @@ import { IdeaBoardPage } from './pages/IdeaBoardPage.jsx'
 import { CalendarPage } from './pages/CalendarPage.jsx'
 import { RepurposePage } from './pages/RepurposePage.jsx'
 import { BrandVoicePage } from './pages/BrandVoicePage.jsx'
+import { AnalyticsPage } from './pages/AnalyticsPage.jsx'
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/home" element={<HomePage />} />
         <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/settings/voice" element={<BrandVoicePage />} />
+        <Route path="/analytics" element={<AnalyticsPage />} />
         <Route element={<RequireProfile />}>
           <Route path="/ideas" element={<IdeaBoardPage />} />
           <Route path="/repurpose" element={<RepurposePage />} />
