@@ -10,10 +10,12 @@ import { RepurposePage } from './pages/RepurposePage.jsx'
 import { BrandVoicePage } from './pages/BrandVoicePage.jsx'
 import { AnalyticsPage } from './pages/AnalyticsPage.jsx'
 import { ReviewPage } from './pages/ReviewPage.jsx'
+import { LandingPage } from './pages/LandingPage.jsx'
 
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<LandingPage />} />
       <Route element={<GuestOnly />}>
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />

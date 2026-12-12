@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 502 759" width="502" height="759">
+<defs>
+<radialGradient id="g" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#a07b41" stop-opacity=".75"/><stop offset=".6" stop-color="#2a2118" stop-opacity=".9"/><stop offset="1" stop-color="#0b0a09"/></radialGradient>
+<filter id="goo"><feGaussianBlur stdDeviation="10"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -11"/></filter>
+</defs>
+<rect width="502" height="759" fill="#0b0a09"/><rect width="502" height="759" fill="url(#g)"/>
+
+<g fill="none" stroke="#c9a25e" stroke-width="3" stroke-linecap="round">
+<path d="M251 300 C 150 300, 140 180, 100 160"/><path d="M251 300 C 350 300, 360 180, 400 160"/><path d="M251 300 C 150 300, 140 430, 100 450"/><path d="M251 300 C 350 300, 360 430, 400 450"/>
+</g>
+<circle cx="251" cy="300" r="70" fill="#711a11"/><circle cx="251" cy="300" r="70" fill="none" stroke="rgba(246,236,214,.5)" stroke-width="2"/>
+<path d="M235 270 L 283 300 L 235 330 Z" fill="#f6ecd6"/>
+<rect x="58" y="118" width="84" height="84" rx="22" fill="rgba(246,236,214,.1)" stroke="rgba(246,236,214,.35)"/><text x="100" y="175" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-weight="700" font-size="42" fill="#f6ecd6">#</text><rect x="358" y="118" width="84" height="84" rx="22" fill="rgba(246,236,214,.1)" stroke="rgba(246,236,214,.35)"/><text x="400" y="175" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-weight="700" font-size="42" fill="#f6ecd6">“</text><rect x="58" y="408" width="84" height="84" rx="22" fill="rgba(246,236,214,.1)" stroke="rgba(246,236,214,.35)"/><text x="100" y="465" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-weight="700" font-size="42" fill="#f6ecd6">▶</text><rect x="358" y="408" width="84" height="84" rx="22" fill="rgba(246,236,214,.1)" stroke="rgba(246,236,214,.35)"/><text x="400" y="465" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-weight="700" font-size="42" fill="#f6ecd6">✦</text>
+<g font-family="Special Elite, Courier New, monospace" fill="#f6ecd6" text-anchor="middle">
+<text x="251" y="600" font-size="46" font-weight="700">1 → 12</text>
+<text x="251" y="640" font-size="16" letter-spacing="5" fill-opacity=".75">ONE VIDEO, MANY POSTS</text>
+</g>
+</svg>

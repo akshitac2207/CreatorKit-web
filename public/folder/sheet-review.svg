@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 502 759" width="502" height="759">
+<defs>
+<radialGradient id="g" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#8a5a2e" stop-opacity=".75"/><stop offset=".6" stop-color="#2a2118" stop-opacity=".9"/><stop offset="1" stop-color="#0b0a09"/></radialGradient>
+<filter id="goo"><feGaussianBlur stdDeviation="10"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -11"/></filter>
+</defs>
+<rect width="502" height="759" fill="#0b0a09"/><rect width="502" height="759" fill="url(#g)"/>
+
+<g font-family="Special Elite, Courier New, monospace" fill="#f6ecd6">
+<rect x="78" y="400" width="34" height="120" rx="10" fill="rgba(246,236,214,.22)"/><rect x="130" y="330" width="34" height="190" rx="10" fill="rgba(246,236,214,.22)"/><rect x="182" y="370" width="34" height="150" rx="10" fill="rgba(246,236,214,.22)"/><rect x="234" y="260" width="34" height="260" rx="10" fill="rgba(246,236,214,.22)"/><rect x="286" y="300" width="34" height="220" rx="10" fill="rgba(246,236,214,.22)"/><rect x="338" y="190" width="34" height="330" rx="10" fill="#c9a25e"/><rect x="390" y="220" width="34" height="300" rx="10" fill="rgba(246,236,214,.22)"/>
+<path d="M95 410 L147 340 L199 380 L251 270 L303 300 L355 180 L407 210" fill="none" stroke="#f6ecd6" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="355" cy="180" r="12" fill="#711a11" stroke="#f6ecd6" stroke-width="4"/>
+<line x1="60" y1="530" x2="442" y2="530" stroke="rgba(246,236,214,.35)" stroke-width="2"/>
+<text x="251" y="610" text-anchor="middle" font-size="46" font-weight="700">+38%</text>
+<text x="251" y="648" text-anchor="middle" font-size="16" letter-spacing="5" fill-opacity=".75">WHAT WORKED THIS WEEK</text>
+</g>
+</svg>

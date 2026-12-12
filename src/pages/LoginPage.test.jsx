@@ -22,7 +22,7 @@ describe('LoginPage', () => {
     renderApp('/login')
     fillAndSubmit()
 
-    expect(await screen.findByRole('heading', { name: "You're all set" })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Your studio' })).toBeTruthy()
     expect(screen.getByText('Home fitness')).toBeTruthy()
   })
 

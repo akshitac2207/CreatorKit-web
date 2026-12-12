@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 502 759" width="502" height="759">
+<defs>
+<radialGradient id="g" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#5e1a12" stop-opacity=".75"/><stop offset=".6" stop-color="#2a2118" stop-opacity=".9"/><stop offset="1" stop-color="#0b0a09"/></radialGradient>
+<filter id="goo"><feGaussianBlur stdDeviation="10"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -11"/></filter>
+</defs>
+<rect width="502" height="759" fill="#0b0a09"/><rect width="502" height="759" fill="url(#g)"/>
+
+<g font-family="Special Elite, Courier New, monospace" fill="#f6ecd6">
+<rect x="56" y="130" width="390" height="400" rx="26" fill="rgba(246,236,214,.08)" stroke="rgba(246,236,214,.3)"/>
+<rect x="56" y="130" width="390" height="70" rx="26" fill="#711a11"/><rect x="56" y="170" width="390" height="30" fill="#711a11"/>
+<circle cx="140" cy="120" r="10" fill="#f6ecd6"/><circle cx="362" cy="120" r="10" fill="#f6ecd6"/>
+<text x="251" y="176" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="4">THIS WEEK</text>
+<rect x="80" y="230" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="130" y="230" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="180" y="230" width="40" height="70" rx="10" fill="#c9a25e"/><rect x="230" y="230" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="280" y="230" width="40" height="70" rx="10" fill="#c9a25e"/><rect x="330" y="230" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="380" y="230" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="80" y="322" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="130" y="322" width="40" height="70" rx="10" fill="#c9a25e"/><rect x="180" y="322" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="230" y="322" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="280" y="322" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="330" y="322" width="40" height="70" rx="10" fill="#c9a25e"/><rect x="380" y="322" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="80" y="414" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="130" y="414" width="40" height="70" rx="10" fill="#c9a25e"/><rect x="180" y="414" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="230" y="414" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="280" y="414" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/><rect x="330" y="414" width="40" height="70" rx="10" fill="#c9a25e"/><rect x="380" y="414" width="40" height="70" rx="10" fill="rgba(246,236,214,.12)"/>
+<text x="251" y="610" text-anchor="middle" font-size="46" font-weight="700">ON TIME</text>
+<text x="251" y="648" text-anchor="middle" font-size="16" letter-spacing="5" fill-opacity=".75">SCHEDULE + REMINDERS</text>
+</g>
+</svg>
