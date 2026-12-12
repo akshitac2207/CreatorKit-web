@@ -22,7 +22,7 @@ describe('route guards', () => {
 
   test('unknown paths redirect based on the session', () => {
     renderApp('/nope', { auth: { token: 'tok', user: fullUser } })
-    expect(screen.getByRole('heading', { name: "You're all set" })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Your studio' })).toBeTruthy()
   })
 
   test('log out clears the session', () => {

@@ -42,7 +42,7 @@ describe('OnboardingPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Save and continue' }))
 
-    expect(await screen.findByRole('heading', { name: "You're all set" })).toBeTruthy()
+    expect(await screen.findByRole('heading', { name: 'Your studio' })).toBeTruthy()
     const [url, options] = fetch.mock.calls[0]
     expect(url).toBe('/api/profile')
     expect(options.headers.Authorization).toBe('Bearer tok')
