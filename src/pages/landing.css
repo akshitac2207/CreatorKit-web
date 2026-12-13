@@ -281,3 +281,6 @@
   .lp-card, .lp-dot, .lp-hint-arrow { animation: none; }
   .lp-kit-card { transition: none; }
 }
+
+/* landing headings keep their own section colours (the inside-page theme sets h1-h3 to ink) */
+.lp h1, .lp h2, .lp h3 { color: inherit; }
