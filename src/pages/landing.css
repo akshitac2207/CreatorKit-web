@@ -1,6 +1,5 @@
-/* CreatorKit landing page. Palette: the comic's paper, ink, ochre and red, plus the ribbon blue. */
+/* CreatorKit landing page. Palette: the same paper, ink, cream, ochre and red as the rest of the app. */
 .lp {
-  --lp-blue: #3e3cec;
   --lp-ink: #0b0a09;
   --lp-paper: #efe8da;
   --lp-cream: #f6ecd6;
@@ -10,14 +9,15 @@
   --lp-serif: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
   --lp-type: 'Special Elite', 'Courier New', Courier, monospace;
   --lp-pad: clamp(16px, 4vw, 40px);
-  /* the dark hero gradient, shared with the signed-in pages (see index.css --ck-bg) */
+  /* the dark "inkwell" sections: ink lit by a red glow (like the studio folder) and a low ochre one; eased so they don't band */
   --lp-night:
-    radial-gradient(ellipse 60% 50% at 50% 42%, rgba(62, 60, 236, 0.3), rgba(62, 60, 236, 0) 70%),
-    radial-gradient(ellipse 90% 60% at 50% 115%, rgba(62, 60, 236, 0.22), rgba(62, 60, 236, 0) 70%),
-    linear-gradient(180deg, #0c0b16 0%, #08080d 100%);
+    radial-gradient(ellipse 60% 50% at 50% 42%, rgba(113, 26, 17, 0.500) 0.0%, rgba(113, 26, 17, 0.369) 13.3%, rgba(113, 26, 17, 0.271) 23.8%, rgba(113, 26, 17, 0.191) 32.9%, rgba(113, 26, 17, 0.139) 39.5%, rgba(113, 26, 17, 0.097) 45.5%, rgba(113, 26, 17, 0.063) 51.1%, rgba(113, 26, 17, 0.037) 56.1%, rgba(113, 26, 17, 0.021) 60.3%, rgba(113, 26, 17, 0.011) 63.7%, rgba(113, 26, 17, 0.004) 66.6%, rgba(113, 26, 17, 0.000) 70.0%),
+    radial-gradient(ellipse 90% 60% at 50% 115%, rgba(160, 123, 65, 0.200) 0.0%, rgba(160, 123, 65, 0.148) 13.3%, rgba(160, 123, 65, 0.108) 23.8%, rgba(160, 123, 65, 0.076) 32.9%, rgba(160, 123, 65, 0.056) 39.5%, rgba(160, 123, 65, 0.039) 45.5%, rgba(160, 123, 65, 0.025) 51.1%, rgba(160, 123, 65, 0.015) 56.1%, rgba(160, 123, 65, 0.008) 60.3%, rgba(160, 123, 65, 0.004) 63.7%, rgba(160, 123, 65, 0.002) 66.6%, rgba(160, 123, 65, 0.000) 70.0%),
+    linear-gradient(180deg, var(--lp-ink) 0%, var(--lp-ink) 100%);
 
   color-scheme: light;
-  background: var(--lp-paper);
+  /* transparent so the paper texture on <body> shows through the paper sections */
+  background: transparent;
   color: var(--lp-ink);
   font-family: var(--lp-mono);
   overflow-x: clip;
@@ -26,7 +26,7 @@
 /* ---- shared bits ---- */
 .lp-eyebrow {
   margin: 0;
-  font: 700 12px/1 var(--lp-mono);
+  font: 700 14px/1 var(--lp-mono);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--lp-ochre);
@@ -47,7 +47,7 @@
 .lp-slogan {
   margin: 0;
   min-height: 1.4em;
-  font: 400 clamp(13px, 2vw, 18px)/1.4 var(--lp-mono);
+  font: 400 clamp(14px, 2vw, 18px)/1.4 var(--lp-mono);
   letter-spacing: 0.1em;
   color: var(--lp-cream);
   opacity: 0.92;
@@ -106,13 +106,13 @@
   gap: 10px;
   padding: 9px 16px;
   border-radius: 999px;
-  background: rgba(12, 11, 22, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: rgba(11, 10, 9, 0.6);
+  border: 1px solid rgba(246, 236, 214, 0.2);
+  box-shadow: inset 0 1px 0 rgba(246, 236, 214, 0.12);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   color: var(--lp-cream);
-  font: 700 13px/1 var(--lp-mono);
+  font: 700 14px/1 var(--lp-mono);
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -121,8 +121,8 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #ff4d3d;
-  box-shadow: 0 0 0 3px rgba(255, 77, 61, 0.22), 0 0 12px rgba(255, 77, 61, 0.7);
+  background: color-mix(in srgb, var(--lp-red) 70%, var(--lp-cream));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lp-red) 30%, transparent), 0 0 12px color-mix(in srgb, var(--lp-red) 80%, transparent);
   animation: lp-rec 1.6s ease-in-out infinite;
 }
 
@@ -136,14 +136,14 @@
   border-radius: 28px;
   text-align: center;
   color: var(--lp-cream);
-  background: linear-gradient(160deg, rgba(30, 28, 52, 0.62), rgba(10, 10, 18, 0.72));
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(160deg, rgba(39, 37, 34, 0.7), rgba(11, 10, 9, 0.8));
+  border: 1px solid rgba(246, 236, 214, 0.18);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   backdrop-filter: blur(18px) saturate(150%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 0 0 1px rgba(62, 60, 236, 0.12),
-    0 50px 120px -40px rgba(62, 60, 236, 0.45);
+    inset 0 1px 0 rgba(246, 236, 214, 0.14),
+    0 0 0 1px rgba(113, 26, 17, 0.2),
+    0 50px 120px -40px rgba(113, 26, 17, 0.55);
   animation: lp-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
@@ -169,17 +169,22 @@
   transform: translateX(-50%);
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(12, 11, 22, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(11, 10, 9, 0.6);
+  border: 1px solid rgba(246, 236, 214, 0.2);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  font: 400 12px/1 var(--lp-mono);
+  font: 400 14px/1 var(--lp-mono);
   letter-spacing: 0.12em;
   white-space: nowrap;
   text-transform: uppercase;
   color: var(--lp-cream);
   text-decoration: none;
 }
+
+.lp-hint > span:first-child { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: rgba(246, 236, 214, 0.55); }
+.lp-hint:hover > span:first-child { text-decoration-thickness: 2.5px; text-decoration-color: var(--lp-cream); }
+
+.lp-hint:focus-visible { outline: 2px solid var(--lp-cream); outline-offset: 3px; }
 
 .lp-hint-arrow { display: inline-block; animation: lp-bob 1.8s ease-in-out infinite; }
 
@@ -188,14 +193,14 @@
 /* ---- story ---- */
 .lp-story { position: relative; }
 
-/* ---- kit ---- */
+/* ---- kit: paper, with the same inked cards as the signed-in pages ---- */
 .lp-kit {
   padding: clamp(72px, 10vw, 128px) var(--lp-pad);
-  background: var(--lp-night);
-  color: var(--lp-cream);
+  color: var(--lp-ink);
 }
 
-.lp-eyebrow--ink { color: #8f8dff; }
+/* eyebrow and numbers on paper: ochre darkened with ink, as on the inside pages' brand line */
+.lp-eyebrow--ink { color: color-mix(in srgb, var(--lp-ochre), var(--lp-ink) 25%); }
 
 .lp-kit h2 {
   max-width: 16ch;
@@ -216,21 +221,19 @@
 .lp-kit-card {
   position: relative;
   padding: 24px 22px 26px;
-  border-radius: 20px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 24px 50px -30px rgba(62, 60, 236, 0.6);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-radius: 2px;
+  background: var(--lp-cream);
+  border: 2.5px solid var(--lp-ink);
+  box-shadow: 6px 6px 0 rgba(11, 10, 9, 0.18);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.lp-kit-card:hover { transform: translateY(-4px); border-color: rgba(143, 141, 255, 0.55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 30px 60px -28px rgba(62, 60, 236, 0.85); }
+.lp-kit-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 rgba(11, 10, 9, 0.22); }
 
 .lp-kit-n {
-  font: 700 13px/1 var(--lp-mono);
+  font: 700 14px/1 var(--lp-mono);
   letter-spacing: 0.16em;
-  color: #8f8dff;
+  color: color-mix(in srgb, var(--lp-ochre), var(--lp-ink) 25%);
 }
 
 .lp-kit-card h3 {
@@ -243,7 +246,7 @@
 .lp-kit-card p {
   margin: 0;
   font: 400 15px/1.6 var(--lp-type);
-  color: rgba(246, 236, 214, 0.78);
+  color: rgba(11, 10, 9, 0.72);
 }
 
 /* ---- final call to action ---- */
@@ -262,9 +265,9 @@
   position: relative;
   z-index: 2;
   margin-top: clamp(72px, 10vw, 120px);
-  font: 400 12px/1 var(--lp-mono);
+  font: 400 14px/1 var(--lp-mono);
   letter-spacing: 0.12em;
-  opacity: 0.55;
+  opacity: 0.75;
 }
 
 @media (max-width: 720px) {
@@ -274,7 +277,8 @@
   .lp-hero .lp-ribbon:nth-child(3) { display: none; }
   .lp .lp-hero .lp-ribbon:nth-child(1) { left: 2% !important; }
   .lp .lp-hero .lp-ribbon:nth-child(4) { left: 98% !important; }
-  .lp-final .lp-ribbon { opacity: 0.35; }
+  /* on phones the ribbons run behind the text: keep them faint so the words stay readable */
+  .lp-final .lp-ribbon { opacity: 0.18; }
 }
 
 @media (prefers-reduced-motion: reduce) {

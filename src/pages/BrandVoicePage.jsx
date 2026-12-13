@@ -202,13 +202,13 @@ export function BrandVoicePage() {
 
             <div className="actions">
               <button type="submit" className="primary" disabled={pending}>
-                {pending ? 'Saving…' : 'Save'}
+                {pending ? 'Saving…' : 'Save voice'}
               </button>
               <button type="button" onClick={() => save({})} disabled={pending}>
                 Clear voice
               </button>
               <Link className="button" to="/home">
-                Back
+                Back to studio
               </Link>
             </div>
           </>

@@ -11,7 +11,7 @@ import * as React from "react"
 const GLYPHS = "=/:#~[]{}@*|%&<>+.;!?^$"
 
 const SCRAMBLE_CSS = `
-.scramble { white-space: pre; }
+.scramble-w { display: inline-block; white-space: pre; }
 .scramble-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .scramble-ch { display: inline-block; transition: opacity 0.12s; }
 .scramble-ch[data-state="glyph"] { opacity: 0.55; }
@@ -67,6 +67,14 @@ export function ScrambleText({
 }: ScrambleTextProps) {
   const refs = React.useRef([] as (HTMLSpanElement | null)[])
   const chars = Array.from(text)
+  // Words are unbreakable groups; the spaces between them are ordinary, so a long line wraps.
+  const words: { start: number; chars: string[] }[] = []
+  chars.forEach((c, i) => {
+    if (c === " ") return
+    const last = words[words.length - 1]
+    if (last && last.start + last.chars.length === i) last.chars.push(c)
+    else words.push({ start: i, chars: [c] })
+  })
 
   React.useEffect(() => {
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
@@ -87,7 +95,7 @@ export function ScrambleText({
     const tick = (now: number) => {
       let t = now - start
       if (loop && t > 0) t %= cycle
-      const swap = now - lastSwap > 55 // symbols change at ~18 fps, which reads as flicker, not noise
+      const swap = now - lastSwap >= 40 // symbols change at 25 fps: flicker, but never below 24 fps
       if (swap) lastSwap = now
       spans.forEach((el, i) => {
         if (!el) return
@@ -108,10 +116,17 @@ export function ScrambleText({
       <style>{SCRAMBLE_CSS}</style>
       <span className="scramble-sr">{text}</span>
       <span aria-hidden="true">
-        {chars.map((_, i) => (
-          <span key={i} ref={(el) => { refs.current[i] = el }} className="scramble-ch" data-state="blank">
-            {" "}
-          </span>
+        {words.map((w, wi) => (
+          <React.Fragment key={w.start}>
+            {wi > 0 ? " " : null}
+            <span className="scramble-w">
+              {w.chars.map((_, j) => (
+                <span key={j} ref={(el) => { refs.current[w.start + j] = el }} className="scramble-ch" data-state="blank">
+                  {" "}
+                </span>
+              ))}
+            </span>
+          </React.Fragment>
         ))}
       </span>
     </span>

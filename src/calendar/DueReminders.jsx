@@ -61,11 +61,11 @@ export function DueReminders({ onOpen, refreshKey = 0, onChanged }) {
               <div className="actions">
                 {onOpen ? (
                   <button type="button" onClick={() => onOpen(entry)}>
-                    Open
+                    Open entry
                   </button>
                 ) : (
                   <Link className="button" to={`/calendar?week=${toDateInput(startOfWeek(when))}`}>
-                    Open
+                    Open entry
                   </Link>
                 )}
                 <button type="button" onClick={() => act(entry, { post: { status: 'published' } })}>

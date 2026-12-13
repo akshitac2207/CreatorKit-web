@@ -95,7 +95,7 @@ describe('CalendarPage', () => {
     fireEvent.change(within(dialog).getByLabelText('Caption'), { target: { value: 'New caption' } })
     fireEvent.change(within(dialog).getByLabelText('Hashtags'), { target: { value: '#gym, stretch' } })
     fireEvent.click(within(dialog).getByLabelText('Published'))
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save changes' }))
 
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     const [[url, options]] = callsTo(fetch, 'PATCH', '/api/calendar/')
@@ -120,7 +120,7 @@ describe('CalendarPage', () => {
     })
     renderApp('/calendar?week=2027-01-04', { auth })
     fireEvent.click(await screen.findByText('Idea a'))
-    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
 
     expect((await screen.findByRole('alert')).textContent).toBe('hook must be at most 300 characters')
     expect(screen.getByRole('dialog')).toBeTruthy()
@@ -194,7 +194,7 @@ describe('Due reminders', () => {
     renderApp('/calendar?week=2027-01-04', { auth })
 
     const banner = await screen.findByRole('region', { name: 'Due soon' })
-    fireEvent.click(within(banner).getByRole('button', { name: 'Open' }))
+    fireEvent.click(within(banner).getByRole('button', { name: 'Open entry' }))
     expect(screen.getByRole('dialog', { name: 'Idea d' })).toBeTruthy()
   })
 
@@ -203,7 +203,7 @@ describe('Due reminders', () => {
     renderApp('/home', { auth })
 
     const banner = await screen.findByRole('region', { name: 'Due soon' })
-    expect(within(banner).getByRole('link', { name: 'Open' }).getAttribute('href')).toBe(
+    expect(within(banner).getByRole('link', { name: 'Open entry' }).getAttribute('href')).toBe(
       '/calendar?week=2027-01-04',
     )
   })
@@ -297,7 +297,7 @@ describe('Logging results on an entry', () => {
     expect(within(history).getAllByRole('listitem')).toHaveLength(2)
     expect(callsTo(fetch, 'GET', '/api/analytics')[0][0]).toBe('/api/analytics?postId=post-p')
 
-    fireEvent.click(within(history).getAllByRole('button', { name: 'Correct' })[0])
+    fireEvent.click(within(history).getAllByRole('button', { name: 'Correct log' })[0])
     expect(within(results()).getByLabelText('Views').value).toBe('900')
     expect(within(results()).getByLabelText('Notes').value).toBe('Day 2')
     fill({ Views: '950', Notes: '' })

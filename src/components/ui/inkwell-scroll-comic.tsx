@@ -153,27 +153,27 @@ const ISC_CSS = `
 .isc-stage { position: sticky; top: 0; width: 100%; overflow: hidden; perspective: 1400px; }
 .isc-grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.5; background-image: radial-gradient(rgba(60,40,10,0.06) 1px, transparent 1px); background-size: 3px 3px; }
 .isc-nav { position: absolute; left: 0; right: 0; top: 0; height: 64px; display: flex; align-items: center; justify-content: flex-end; gap: 18px; padding: 0 var(--isc-g); z-index: 60; }
-.isc-ch { font-size: 12px; letter-spacing: 0.08em; color: var(--isc-ink); opacity: 0.7; transition: color 0.5s; }
-.isc-cta { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 18px; border: 1.5px solid var(--isc-ink); background: var(--isc-ink); color: var(--isc-paper); font-family: var(--isc-type); font-size: 14px; text-decoration: none; border-radius: 2px; box-shadow: 3px 3px 0 rgba(11,10,9,0.25); transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s cubic-bezier(.2,.8,.2,1); }
+.isc-ch { font-size: 14px; letter-spacing: 0.08em; color: var(--isc-ink); opacity: 0.85; transition: color 0.5s; }
+.isc-cta { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 18px; border: 1.5px solid var(--isc-ink); background: var(--isc-ink); color: var(--isc-paper); font-family: var(--isc-type); font-size: 14px; white-space: nowrap; text-decoration: none; border-radius: 2px; box-shadow: 3px 3px 0 rgba(11,10,9,0.25); transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s cubic-bezier(.2,.8,.2,1); }
 .isc-cta:hover, .isc-cta:focus-visible { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 rgba(11,10,9,0.3); }
 .isc-cta:focus-visible { outline: 2px solid var(--isc-ochre); outline-offset: 3px; }
 .isc-panel { position: absolute; left: 0; top: 0; transform-origin: 50% 0%; }
-.isc-frame { position: absolute; inset: 0; overflow: hidden; background: var(--isc-ink); border: 2.5px solid var(--isc-ink); box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 18px 40px -24px rgba(40,25,5,0.35); }
+.isc-frame { position: absolute; inset: 0; overflow: hidden; background: var(--isc-ink); border: 2.5px solid var(--isc-ink); box-shadow: 0 1px 0 rgba(11,10,9,0.04), 0 18px 40px -24px rgba(40,25,5,0.35); }
 .isc-cam { position: absolute; left: 0; top: 0; }
 .isc-img { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .isc-inset { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--isc-paper); border: 2.5px solid var(--isc-ink); box-shadow: 6px 6px 0 rgba(11,10,9,0.18); z-index: 4; }
 .isc-cap { position: absolute; left: 0; top: 0; z-index: 6; display: grid; margin: 0; padding: 9px 12px 10px; background: var(--isc-cream); border: 1.5px solid var(--isc-ink); color: var(--isc-ink); font-size: var(--isc-cap-fs); line-height: 1.45; box-shadow: 3px 3px 0 rgba(11,10,9,0.15); }
 .isc-cap > span { grid-area: 1 / 1; }
 .isc-cap .isc-ghost { visibility: hidden; }
-.isc-caret { display: inline-block; width: 0.55em; height: 1em; margin-left: 1px; vertical-align: -0.12em; background: var(--isc-ink); animation: isc-blink 0.9s steps(1) infinite; }
-@keyframes isc-blink { 50% { opacity: 0; } }
-.isc-title { position: absolute; left: 0; top: 0; z-index: 5; margin: 0; font-family: var(--isc-serif); font-style: italic; font-weight: 400; line-height: 0.9; letter-spacing: -0.01em; color: var(--isc-cream); white-space: nowrap; }
+.isc-caret { display: inline-block; width: 0.55em; height: 1em; margin-left: 1px; vertical-align: -0.12em; background: var(--isc-ink); animation: isc-blink 0.9s linear infinite; }
+@keyframes isc-blink { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
+.isc-root .isc-title { position: absolute; left: 0; top: 0; z-index: 5; margin: 0; font-family: var(--isc-serif); font-style: italic; font-weight: 400; line-height: 0.9; letter-spacing: -0.01em; color: var(--isc-cream); white-space: nowrap; }
 .isc-title-ch { display: inline-block; }
 .isc-disc { position: absolute; left: 0; top: 0; border-radius: 50%; background: var(--isc-red); z-index: 40; pointer-events: none; }
 .isc-outro { position: absolute; left: 0; right: 0; z-index: 50; margin: 0; padding: 0 var(--isc-g); text-align: center; color: var(--isc-cream); }
 .isc-outro-t { display: block; font-family: var(--isc-serif); font-style: italic; font-weight: 400; line-height: 1.02; letter-spacing: -0.01em; }
 .isc-outro-s { display: block; margin-top: 18px; font-family: var(--isc-type); font-size: 14px; opacity: 0.8; }
-.isc-hint { position: absolute; left: 50%; bottom: 14px; z-index: 30; transform: translateX(-50%); font-size: 12px; letter-spacing: 0.08em; color: var(--isc-ink); opacity: 0.6; }
+.isc-hint { position: absolute; left: 50%; bottom: 14px; z-index: 30; transform: translateX(-50%); font-size: 14px; letter-spacing: 0.08em; color: var(--isc-ink); opacity: 0.85; }
 .isc-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (prefers-reduced-motion: reduce) { .isc-caret { animation: none; } .isc-cta { transition: none; } }
 `
@@ -264,7 +264,7 @@ export function InkwellScrollComic({
       if (portrait) { tw = aw; th = Math.min(ah, tw * 1.35) }
       tall = { x: (W - tw) / 2, y: top + (ah - th) / 2, w: tw, h: th }
       insetW = Math.max(92, Math.min(wide.w * (portrait ? 0.3 : 0.2), 230))
-      root.style.setProperty("--isc-cap-fs", (W < 640 ? 12 : W < 1100 ? 13 : 14) + "px")
+      root.style.setProperty("--isc-cap-fs", "14px")
       for (const P of [A, C]) {
         P.style.width = wide.w + "px"
         P.style.height = wide.h + "px"
@@ -481,7 +481,7 @@ export function InkwellScrollComic({
         const ch = p < B.aOut[1] ? "I" : p < B.cIn[0] ? "II" : "III"
         if (chRef.current.dataset.ch !== ch) { chRef.current.dataset.ch = ch; chRef.current.textContent = "Ch. " + ch + " / III" }
       }
-      if (hintRef.current) hintRef.current.style.opacity = String(0.6 * iscSpan(intro, 0.8, 1) * (1 - iscSpan(p, 0.01, 0.05)))
+      if (hintRef.current) hintRef.current.style.opacity = String(0.85 * iscSpan(intro, 0.8, 1) * (1 - iscSpan(p, 0.01, 0.05)))
       raf = requestAnimationFrame(frame)
     }
     raf = requestAnimationFrame(frame)
