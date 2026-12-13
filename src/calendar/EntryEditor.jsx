@@ -155,7 +155,7 @@ export function EntryEditor({ entry, onClose, onSaved, onDeleted, onChanged }) {
                 Cancel
               </button>
               <button type="submit" className="primary" disabled={pending}>
-                {pending ? 'Saving…' : 'Save'}
+                {pending ? 'Saving…' : 'Save changes'}
               </button>
             </div>
           </div>

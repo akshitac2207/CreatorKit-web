@@ -65,7 +65,7 @@ describe('BrandVoicePage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Remove hustle' }))
     fireEvent.change(add, { target: { value: 'crush it' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Save voice' }))
 
     expect(await screen.findByText(/Saved\./)).toBeTruthy()
     expect(putBody(fetch)).toEqual({
@@ -129,7 +129,7 @@ describe('BrandVoicePage', () => {
       await screen.findByLabelText('Tone')
 
       act()
-      fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Save voice' }))
 
       expect(screen.getByRole('alert').textContent).toBe(message)
       expect(callsTo(fetch, 'PUT', '/api/profile/voice')).toHaveLength(0)
@@ -141,7 +141,7 @@ describe('BrandVoicePage', () => {
     renderApp('/settings/voice', { auth })
     await screen.findByLabelText('Tone')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Save voice' }))
 
     expect((await screen.findByRole('alert')).textContent).toBe('tone must be at most 200 characters')
   })

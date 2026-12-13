@@ -197,7 +197,7 @@ export function ResultsPanel({ entry, onMarkedPosted }) {
                 </p>
               </div>
               <button type="button" onClick={() => startCorrecting(log)} disabled={pending}>
-                Correct
+                Correct log
               </button>
             </li>
           ))}

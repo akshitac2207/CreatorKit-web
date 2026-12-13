@@ -89,7 +89,7 @@ describe('RepurposePage', () => {
       target: { value: '  My long transcript.  ' },
     })
     fireEvent.change(screen.getByLabelText('Number of posts'), { target: { value: '3' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Repurpose' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Create posts' }))
 
     expect(await screen.findByText('Repurposer is working…')).toBeTruthy()
     const board = await screen.findByRole('region', { name: 'Repurposed posts' })
@@ -111,7 +111,7 @@ describe('RepurposePage', () => {
     fireEvent.click(screen.getByLabelText('Upload a file'))
     const file = new File(['1\n00:00:01,000 --> 00:00:02,000\nHi\n'], 'Episode 1.srt')
     chooseFile(file)
-    fireEvent.click(screen.getByRole('button', { name: 'Repurpose' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Create posts' }))
 
     await screen.findByRole('region', { name: 'Repurposed posts' })
     const [[, reserve]] = callsTo(fetch, 'POST', '/api/uploads')
@@ -155,7 +155,7 @@ describe('RepurposePage', () => {
     renderApp('/repurpose', { auth })
     fireEvent.click(screen.getByLabelText('Upload a file'))
     chooseFile(new File(['hello'], 'Episode 1.srt'))
-    fireEvent.click(screen.getByRole('button', { name: 'Repurpose' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Create posts' }))
 
     await screen.findByRole('region', { name: 'Repurposed posts' })
     const [[, put]] = callsTo(fetch, 'PUT', 'https://bucket.s3.amazonaws.com/')
@@ -185,7 +185,7 @@ describe('RepurposePage', () => {
       const fetch = setup()
       renderApp('/repurpose', { auth })
       act()
-      fireEvent.click(screen.getByRole('button', { name: 'Repurpose' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Create posts' }))
 
       expect(screen.getByRole('alert').textContent).toBe(message)
       expect(fetch).not.toHaveBeenCalled()
@@ -199,10 +199,10 @@ describe('RepurposePage', () => {
     renderApp('/repurpose', { auth })
     fireEvent.click(screen.getByLabelText('Upload a file'))
     chooseFile(new File(['hello'], 'talk.txt'))
-    fireEvent.click(screen.getByRole('button', { name: 'Repurpose' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Create posts' }))
 
     expect((await screen.findByRole('alert')).textContent).toBe('Files can be at most 2 MB')
-    expect(screen.getByRole('button', { name: 'Repurpose' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Create posts' })).toBeTruthy()
   })
 
   test('a failed job names the step and Try again returns to the form with the text kept', async () => {
@@ -216,7 +216,7 @@ describe('RepurposePage', () => {
     })
     renderApp('/repurpose', { auth })
     fireEvent.change(screen.getByLabelText('Transcript or blog post'), { target: { value: 'Long text.' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Repurpose' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Create posts' }))
 
     expect(await screen.findByText(/the limit is 50,000/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }))

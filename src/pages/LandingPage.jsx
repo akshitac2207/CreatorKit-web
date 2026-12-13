@@ -18,6 +18,11 @@ const RIBBONS = [
   { words: ['Thumbnails', 'CreatorKit', 'Hooks', 'Weekly review', 'Scripts'], direction: 'down', duration: 34, left: '92%', rotate: 4 },
 ]
 
+// Ribbon colours: soft, light vintage mustard cutouts (#B58B4D blended 40% into the parchment #F2E8D5)
+// with deep charcoal type, matching the comic's palette.
+const RIBBON_COLOR = '#CDB083'
+const RIBBON_TEXT = '#17130F'
+
 const FINAL_RIBBONS = [
   { words: ['Plan', 'Write', 'Caption', 'Schedule', 'Post'], direction: 'up', duration: 24, left: '6%', rotate: -5 },
   { words: ['CreatorKit', 'Bold', 'Every', 'Week'], direction: 'down', duration: 28, left: '94%', rotate: 5 },
@@ -57,6 +62,8 @@ function Ribbons({ items, size }) {
       direction={r.direction}
       duration={r.duration}
       size={size}
+      color={RIBBON_COLOR}
+      textColor={RIBBON_TEXT}
       className="lp-ribbon"
       style={{ left: r.left, ['--rot']: r.rotate + 'deg' }}
     />
@@ -68,9 +75,9 @@ export function LandingPage() {
   const studio = token ? nextPath(user) : null
 
   const primary = studio ? (
-    <GlassButton as={Link} to={studio} variant="blue">Open your studio</GlassButton>
+    <GlassButton as={Link} to={studio} variant="accent">Open your studio</GlassButton>
   ) : (
-    <GlassButton as={Link} to="/register" variant="blue">Start creating</GlassButton>
+    <GlassButton as={Link} to="/register" variant="accent">Start creating</GlassButton>
   )
 
   return (
@@ -79,9 +86,9 @@ export function LandingPage() {
         <header className="lp-nav">
           <span className="lp-brand"><span className="lp-dot" aria-hidden="true" />CreatorKit</span>
           {studio ? (
-            <GlassButton as={Link} to={studio} size="sm">Open app</GlassButton>
+            <GlassButton as={Link} to={studio} variant="ink" size="sm">Open app</GlassButton>
           ) : (
-            <GlassButton as={Link} to="/login" size="sm">Log in</GlassButton>
+            <GlassButton as={Link} to="/login" variant="ink" size="sm">Log in</GlassButton>
           )}
         </header>
 

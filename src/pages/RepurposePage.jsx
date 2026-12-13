@@ -127,7 +127,7 @@ function SourceForm({ form, setForm, onSubmit, disabled }) {
       )}
 
       <button type="submit" className="primary" disabled={disabled}>
-        Repurpose
+        Create posts
       </button>
     </form>
   )
