@@ -24,6 +24,8 @@ export default defineConfig(({ mode }) => {
       },
     },
     test: {
+      // Tests mock fetch by the /api/... paths, so they run with the proxy base.
+      env: { VITE_API_URL: '/api' },
       environment: 'jsdom',
       setupFiles: './src/test/setup.js',
     },

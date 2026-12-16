@@ -1,9 +1,15 @@
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import { ApiError, login, updateProfile } from './client.js'
 import { jsonResponse, mockFetch } from '../test/utils.jsx'
 
 describe('api client', () => {
-  test('sends a JSON body to /api', async () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.resetModules()
+  })
+
+  // Tests run with VITE_API_URL=/api (vite.config.js test.env).
+  test('sends a JSON body to VITE_API_URL', async () => {
     const fetch = mockFetch(jsonResponse(200, { token: 't', user: {} }))
     await login('a@b.co', 'secret-pass')
 
@@ -22,6 +28,26 @@ describe('api client', () => {
     expect(url).toBe('/api/profile')
     expect(options.method).toBe('PUT')
     expect(options.headers.Authorization).toBe('Bearer tok123')
+  })
+
+  test('uses another VITE_API_URL when one is set', async () => {
+    vi.stubEnv('VITE_API_URL', 'https://api.example.com')
+    vi.resetModules()
+    const client = await import('./client.js')
+    const fetch = mockFetch(jsonResponse(200, { token: 't', user: {} }))
+    await client.login('a@b.co', 'secret-pass')
+
+    expect(fetch.mock.calls[0][0]).toBe('https://api.example.com/auth/login')
+  })
+
+  test('calls the API at http://localhost:4000 when VITE_API_URL is not set', async () => {
+    vi.stubEnv('VITE_API_URL', '')
+    vi.resetModules()
+    const client = await import('./client.js')
+    const fetch = mockFetch(jsonResponse(200, { token: 't', user: {} }))
+    await client.login('a@b.co', 'secret-pass')
+
+    expect(fetch.mock.calls[0][0]).toBe('http://localhost:4000/auth/login')
   })
 
   test("turns the API's { error } into an ApiError with the status", async () => {
