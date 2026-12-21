@@ -1,21 +1,26 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
-// Shared email + password form for register and login.
-export function AuthForm({ title, submitLabel, pendingLabel, onSubmit, validate, footer }) {
+// Shared email + password form for register and login. With `pilot`, it also asks for an
+// invitation code and for consent to the Privacy Notice.
+export function AuthForm({ title, submitLabel, pendingLabel, onSubmit, validate, footer, pilot = false }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [inviteCode, setInviteCode] = useState('')
+  const [consent, setConsent] = useState(false)
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
 
   async function handleSubmit(event) {
     event.preventDefault()
-    const problem = validate?.(email.trim(), password)
+    const extras = pilot ? { inviteCode: inviteCode.trim(), consent } : undefined
+    const problem = validate?.(email.trim(), password, extras)
     if (problem) return setError(problem)
 
     setError('')
     setPending(true)
     try {
-      await onSubmit(email.trim(), password)
+      await onSubmit(email.trim(), password, extras)
     } catch (err) {
       setError(err.message)
       setPending(false)
@@ -49,6 +54,39 @@ export function AuthForm({ title, submitLabel, pendingLabel, onSubmit, validate,
             required
           />
         </label>
+
+        {pilot && (
+          <>
+            <label className="field">
+              <span>Invitation code</span>
+              <input
+                type="text"
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                value={inviteCode}
+                onChange={(e) => setInviteCode(e.target.value)}
+                required
+              />
+            </label>
+
+            <label className="checkbox">
+              <input
+                type="checkbox"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+                required
+              />
+              <span>
+                I have read and accept the{' '}
+                <Link to="/privacy" target="_blank" rel="noopener noreferrer">
+                  Privacy Notice
+                </Link>
+                .
+              </span>
+            </label>
+          </>
+        )}
 
         {error && (
           <p className="error" role="alert">
