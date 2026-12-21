@@ -86,6 +86,9 @@ export function HomePage() {
             <Link className="button" to="/onboarding">
               Edit profile
             </Link>
+            <Link className="button" to="/settings/account">
+              Account settings
+            </Link>
           </nav>
         </section>
         <DueReminders />
