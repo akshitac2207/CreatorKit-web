@@ -31,8 +31,8 @@ export async function request(path, { method = 'GET', body, token } = {}) {
   return data
 }
 
-export const register = (email, password) =>
-  request('/auth/register', { method: 'POST', body: { email, password } })
+export const register = (email, password, inviteCode) =>
+  request('/auth/register', { method: 'POST', body: { email, password, inviteCode } })
 
 export const login = (email, password) =>
   request('/auth/login', { method: 'POST', body: { email, password } })
@@ -111,3 +111,10 @@ export const updateLog = (token, id, changes) =>
 
 export const createReviewJob = (token) =>
   request('/jobs', { method: 'POST', body: { type: 'review' }, token })
+
+// The account holder's own data as a JSON document.
+export const exportMyData = (token) => request('/me/export', { token })
+
+// Permanently deletes the account and its data. The password confirms the request.
+export const deleteMyData = (token, password) =>
+  request('/me', { method: 'DELETE', body: { password }, token })
