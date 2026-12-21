@@ -11,11 +11,13 @@ import { BrandVoicePage } from './pages/BrandVoicePage.jsx'
 import { AnalyticsPage } from './pages/AnalyticsPage.jsx'
 import { ReviewPage } from './pages/ReviewPage.jsx'
 import { LandingPage } from './pages/LandingPage.jsx'
+import { PrivacyPage } from './pages/PrivacyPage.jsx'
 
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
       <Route element={<GuestOnly />}>
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />
