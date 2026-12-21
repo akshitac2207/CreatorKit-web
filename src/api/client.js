@@ -31,8 +31,9 @@ export async function request(path, { method = 'GET', body, token } = {}) {
   return data
 }
 
+// Registration is only possible with consent to the Privacy Notice, so it is always true.
 export const register = (email, password, inviteCode) =>
-  request('/auth/register', { method: 'POST', body: { email, password, inviteCode } })
+  request('/auth/register', { method: 'POST', body: { email, password, inviteCode, consent: true } })
 
 export const login = (email, password) =>
   request('/auth/login', { method: 'POST', body: { email, password } })

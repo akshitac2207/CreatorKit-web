@@ -56,6 +56,7 @@ describe('RegisterPage', () => {
       email: 'creator@example.com',
       password: 'correct-horse',
       inviteCode: 'PILOT-2026',
+      consent: true,
     })
     expect(JSON.parse(localStorage.getItem(STORAGE_KEY))).toEqual({ token: 'tok', user: newUser })
   })
