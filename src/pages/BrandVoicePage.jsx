@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import * as api from '../api/client.js'
 import { useAuth } from '../auth/useAuth.js'
+import { VoiceInput } from '../voice/VoiceInput.jsx'
 import { VOICE_LIMITS, uniqueItems } from './voiceLimits.js'
 
 const splitWords = (text) => text.split(/[,\n]/)
@@ -26,6 +27,7 @@ export function BrandVoicePage() {
   const [loadError, setLoadError] = useState('')
   const [tone, setTone] = useState('')
   const [phrasesText, setPhrasesText] = useState('')
+  const phrasesRef = useRef(null)
   const [words, setWords] = useState([])
   const [newWords, setNewWords] = useState('')
   const [pending, setPending] = useState(false)
@@ -134,12 +136,19 @@ export function BrandVoicePage() {
               <label className="field">
                 <span>Sample phrases</span>
                 <textarea
+                  ref={phrasesRef}
                   value={phrasesText}
                   onChange={(e) => edited(setPhrasesText)(e.target.value)}
                   rows={5}
                   placeholder={'Real talk:\nHere’s the thing nobody tells you…'}
                 />
               </label>
+              <VoiceInput
+                fieldRef={phrasesRef}
+                value={phrasesText}
+                onChange={edited(setPhrasesText)}
+                label="Sample phrases"
+              />
               <span className="muted hint">
                 One per line, up to {VOICE_LIMITS.phrases.maxItems}. Things you often say.
               </span>
