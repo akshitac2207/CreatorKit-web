@@ -16,3 +16,13 @@ export function uniqueItems(items) {
       return true
     })
 }
+
+// The styles PUT /profile/voice accepts as `contentStyle`, with the line shown beside each.
+export const DEFAULT_CONTENT_STYLE = 'english'
+export const CONTENT_STYLES = [
+  { value: 'english', label: 'English', description: 'Written in English.' },
+  { value: 'hinglish', label: 'Hinglish', description: 'Hindi and English mixed, written in Roman letters.' },
+  { value: 'tenglish', label: 'Tenglish', description: 'Telugu and English mixed, written in Roman letters.' },
+  { value: 'hindi_script', label: 'Hindi script', description: 'Hindi written in the Devanagari script.' },
+  { value: 'telugu_script', label: 'Telugu script', description: 'Telugu written in the Telugu script.' },
+]

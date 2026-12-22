@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import * as api from '../api/client.js'
 import { useAuth } from '../auth/useAuth.js'
 import { VoiceInput } from '../voice/VoiceInput.jsx'
-import { VOICE_LIMITS, uniqueItems } from './voiceLimits.js'
+import { CONTENT_STYLES, DEFAULT_CONTENT_STYLE, VOICE_LIMITS, uniqueItems } from './voiceLimits.js'
 
 const splitWords = (text) => text.split(/[,\n]/)
 
@@ -26,6 +26,7 @@ export function BrandVoicePage() {
   const [loaded, setLoaded] = useState(false)
   const [loadError, setLoadError] = useState('')
   const [tone, setTone] = useState('')
+  const [contentStyle, setContentStyle] = useState(DEFAULT_CONTENT_STYLE)
   const [phrasesText, setPhrasesText] = useState('')
   const phrasesRef = useRef(null)
   const [words, setWords] = useState([])
@@ -36,6 +37,7 @@ export function BrandVoicePage() {
 
   function show(voice) {
     setTone(voice.tone)
+    setContentStyle(voice.contentStyle ?? DEFAULT_CONTENT_STYLE)
     setPhrasesText(voice.samplePhrases.join('\n'))
     setWords(voice.wordsToAvoid)
   }
@@ -101,7 +103,12 @@ export function BrandVoicePage() {
     const problem = checkVoice(voice)
     if (problem) return setError(problem)
     setNewWords('')
-    save({ tone: voice.tone, samplePhrases: voice.phrases, wordsToAvoid: voice.words })
+    save({
+      tone: voice.tone,
+      contentStyle,
+      samplePhrases: voice.phrases,
+      wordsToAvoid: voice.words,
+    })
   }
 
   return (
@@ -131,6 +138,28 @@ export function BrandVoicePage() {
                 placeholder="Warm, direct, a little funny"
               />
             </label>
+
+            <fieldset className="field">
+              <legend>Content style</legend>
+              {CONTENT_STYLES.map(({ value, label, description }) => (
+                <div className="style-option" key={value}>
+                  <label className="checkbox">
+                    <input
+                      type="radio"
+                      name="content-style"
+                      value={value}
+                      checked={contentStyle === value}
+                      onChange={() => edited(setContentStyle)(value)}
+                      aria-describedby={`content-style-${value}`}
+                    />
+                    <span>{label}</span>
+                  </label>
+                  <span className="muted hint" id={`content-style-${value}`}>
+                    {description}
+                  </span>
+                </div>
+              ))}
+            </fieldset>
 
             <div className="field">
               <label className="field">
