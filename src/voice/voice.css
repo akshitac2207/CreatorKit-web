@@ -23,8 +23,19 @@
   border-color: var(--accent);
 }
 
+.voice-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
 .voice-language {
   max-width: 100%;
+}
+
+.voice-button:disabled {
+  opacity: 0.6;
 }
 
 .voice-status,

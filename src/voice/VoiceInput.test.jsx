@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { FakeRecognition } from '../test/fakeSpeech.js'
-import { LANGUAGE_KEY, resetVoiceLanguage } from './languages.js'
+import { LANGUAGE_KEY } from './languages.js'
+import { resetVoicePreferences } from './preferences.js'
 import { MAX_LISTENING_MS, VoiceInput } from './VoiceInput.jsx'
 
 function Harness({ initial = '', multiline = false, maxLength, onValue }) {
@@ -43,7 +44,7 @@ const status = () => screen.getByRole('status').textContent
 
 beforeEach(() => {
   FakeRecognition.install()
-  resetVoiceLanguage()
+  resetVoicePreferences()
 })
 afterEach(() => vi.useRealTimers())
 

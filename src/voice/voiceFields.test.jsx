@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from 'vitest'
 import { act, fireEvent, screen, waitFor } from '@testing-library/react'
 import { FakeRecognition } from '../test/fakeSpeech.js'
 import { callsTo, fullUser, jsonResponse, mockRoutes, newUser, renderApp, requestBody } from '../test/utils.jsx'
-import { resetVoiceLanguage } from './languages.js'
+import { resetVoicePreferences } from './preferences.js'
 
 const auth = { token: 'tok', user: fullUser }
 const micFor = (label) => screen.getByRole('button', { name: `Voice input for ${label}` })
@@ -12,7 +12,7 @@ const voice = { tone: '', samplePhrases: [], wordsToAvoid: [], updatedAt: null }
 
 beforeEach(() => {
   FakeRecognition.install()
-  resetVoiceLanguage()
+  resetVoicePreferences()
 })
 
 describe('voice input on the profile fields', () => {

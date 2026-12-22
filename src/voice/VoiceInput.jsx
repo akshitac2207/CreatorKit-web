@@ -1,19 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
-import { insertTranscript } from './insert.js'
+import { useContext } from 'react'
+import { AuthContext } from '../auth/context.js'
 import { VOICE_LANGUAGES, setVoiceLanguage, useVoiceLanguage } from './languages.js'
-import {
-  LIMIT_REACHED_MESSAGE,
-  START_FAILED_MESSAGE,
-  getSpeechRecognition,
-  speechErrorMessage,
-} from './speech.js'
+import { TRANSCRIPTION_STYLES, VOICE_MODES, modeStore, styleStore } from './modes.js'
+import { canRecord } from './recorder.js'
+import { getSpeechRecognition } from './speech.js'
+import { useBrowserDictation } from './useBrowserDictation.js'
+import { useFieldInsertion } from './useFieldInsertion.js'
+import { useRecordedDictation } from './useRecordedDictation.js'
 import './voice.css'
 
-export const MAX_LISTENING_MS = 60_000
-
-// Only one recogniser can listen at a time, so starting one stops whichever was running.
-// Holds the ref of the control that is listening.
-let activeRecognition = null
+export { MAX_LISTENING_MS } from './useBrowserDictation.js'
 
 function MicrophoneIcon() {
   return (
@@ -26,122 +22,58 @@ function MicrophoneIcon() {
   )
 }
 
+function Choice({ label, name, value, options, disabled, onChange }) {
+  return (
+    <label className="voice-select">
+      <span>{label}</span>
+      <select
+        className="voice-language"
+        aria-label={`Voice input ${label.toLowerCase()} for ${name}`}
+        value={value}
+        disabled={disabled}
+        onChange={(event) => onChange(event.target.value)}
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+}
+
 // A microphone button that dictates into a text field. Place it beside the field, not inside
 // its <label>. `fieldRef` points at the <input> or <textarea>, `value` and `onChange(newValue)`
 // are the field's own, and `label` names the field for assistive technology. Spoken text is
-// added at the cursor; what has been typed is never removed. Renders nothing in a browser
-// without speech recognition.
+// added at the cursor; what has been typed is never removed.
+//
+// Two modes, offered when the browser supports them:
+//   Browser speech  the browser's own recognition, in English, Hindi or Telugu.
+//   Roman letters   a recording of up to 60 seconds, transcribed by CreatorKit, written in Roman
+//                   letters, the native script or English. Needs a signed-in user.
+// Renders nothing if neither is available.
 export function VoiceInput({ fieldRef, value, onChange, label, maxLength }) {
-  const Recognition = getSpeechRecognition()
+  const auth = useContext(AuthContext)
   const language = useVoiceLanguage()
-  const [listening, setListening] = useState(false)
-  const [status, setStatus] = useState('')
-  const [interim, setInterim] = useState('')
-  const [error, setError] = useState('')
+  const mode = modeStore.useValue()
+  const style = styleStore.useValue()
 
-  const recognitionRef = useRef(null)
-  const timerRef = useRef(null)
-  const timedOutRef = useRef(false)
-  const valueRef = useRef(value)
-  const insertAtRef = useRef(0)
-  const pendingCursorRef = useRef(null)
+  const insertion = useFieldInsertion({ fieldRef, value, onChange, maxLength })
+  const browser = useBrowserDictation({ insertion, language })
+  const recorded = useRecordedDictation({ insertion, style, withAuth: auth?.withAuth })
 
-  useEffect(() => {
-    valueRef.current = value
-    const cursor = pendingCursorRef.current
-    const field = fieldRef.current
-    if (cursor !== null && field && field.value === value) {
-      field.setSelectionRange?.(cursor, cursor)
-      pendingCursorRef.current = null
-    }
-  }, [value, fieldRef])
+  const available = []
+  if (getSpeechRecognition()) available.push('browser')
+  if (canRecord() && auth) available.push('roman')
+  if (available.length === 0) return null
 
-  // Leaving the page ends the recording without reporting anything.
-  useEffect(
-    () => () => {
-      clearTimeout(timerRef.current)
-      const recognition = recognitionRef.current
-      if (recognition) {
-        recognition.onend = recognition.onerror = recognition.onresult = recognition.onstart = null
-        recognition.abort?.()
-      }
-      if (activeRecognition === recognitionRef) activeRecognition = null
-    },
-    [],
-  )
-
-  function stopRecognition() {
-    recognitionRef.current?.stop()
-  }
-
-  function addSpoken(text) {
-    const field = fieldRef.current
-    // While the person is typing in the field, their cursor decides; otherwise the one noted at the start.
-    const at = field && document.activeElement === field ? field.selectionEnd : insertAtRef.current
-    const result = insertTranscript(valueRef.current, at, text, maxLength)
-    if (result.truncated) setError(LIMIT_REACHED_MESSAGE)
-    if (result.value === valueRef.current) return
-    valueRef.current = result.value
-    insertAtRef.current = result.cursor
-    pendingCursorRef.current = result.cursor
-    onChange(result.value)
-  }
-
-  function handleResult(event) {
-    let finalText = ''
-    let interimText = ''
-    for (let i = event.resultIndex; i < event.results.length; i += 1) {
-      const result = event.results[i]
-      if (result.isFinal) finalText += result[0].transcript
-      else interimText += result[0].transcript
-    }
-    setInterim(interimText)
-    if (finalText.trim()) addSpoken(finalText)
-  }
-
-  function start() {
-    if (activeRecognition && activeRecognition !== recognitionRef) activeRecognition.current?.stop()
-    const field = fieldRef.current
-    insertAtRef.current = field?.selectionEnd ?? valueRef.current.length
-    timedOutRef.current = false
-    setError('')
-    setInterim('')
-
-    const recognition = new Recognition()
-    recognition.lang = language
-    recognition.continuous = true
-    recognition.interimResults = true
-    recognition.onresult = handleResult
-    recognition.onerror = (event) => {
-      const message = speechErrorMessage(event.error)
-      if (message) setError(message)
-    }
-    recognition.onend = () => {
-      clearTimeout(timerRef.current)
-      recognitionRef.current = null
-      if (activeRecognition === recognitionRef) activeRecognition = null
-      setListening(false)
-      setInterim('')
-      setStatus(timedOutRef.current ? 'Stopped. Voice input stops automatically after 60 seconds.' : 'Stopped')
-    }
-
-    try {
-      recognition.start()
-    } catch {
-      setError(START_FAILED_MESSAGE)
-      return
-    }
-    recognitionRef.current = recognition
-    activeRecognition = recognitionRef
-    setListening(true)
-    setStatus('Listening')
-    timerRef.current = setTimeout(() => {
-      timedOutRef.current = true
-      stopRecognition()
-    }, MAX_LISTENING_MS)
-  }
-
-  if (!Recognition) return null
+  const active = available.includes(mode) ? mode : available[0]
+  const isBrowser = active === 'browser'
+  const engine = isBrowser ? browser : recorded
+  const busy = browser.listening || recorded.phase !== 'idle'
+  const pressed = isBrowser ? browser.listening : recorded.phase === 'recording'
+  const waiting = !isBrowser && (recorded.phase === 'starting' || recorded.phase === 'transcribing')
 
   return (
     <div className="voice-input">
@@ -149,39 +81,57 @@ export function VoiceInput({ fieldRef, value, onChange, label, maxLength }) {
         <button
           type="button"
           className="voice-button"
-          aria-pressed={listening}
+          aria-pressed={pressed}
           aria-label={`Voice input for ${label}`}
-          onClick={listening ? stopRecognition : start}
+          disabled={waiting}
+          onClick={pressed ? engine.stop : engine.start}
         >
           <MicrophoneIcon />
           <span>Voice input</span>
         </button>
-        <select
-          className="voice-language"
-          aria-label={`Voice input language for ${label}`}
-          value={language}
-          disabled={listening}
-          onChange={(event) => setVoiceLanguage(event.target.value)}
-        >
-          {VOICE_LANGUAGES.map(({ code, label: name }) => (
-            <option key={code} value={code}>
-              {name}
-            </option>
-          ))}
-        </select>
+
+        {available.length > 1 && (
+          <Choice
+            label="Mode"
+            name={label}
+            value={active}
+            options={VOICE_MODES.filter((option) => available.includes(option.value))}
+            disabled={busy}
+            onChange={modeStore.set}
+          />
+        )}
+        {isBrowser ? (
+          <Choice
+            label="Language"
+            name={label}
+            value={language}
+            options={VOICE_LANGUAGES.map(({ code, label: name }) => ({ value: code, label: name }))}
+            disabled={busy}
+            onChange={setVoiceLanguage}
+          />
+        ) : (
+          <Choice
+            label="Style"
+            name={label}
+            value={style}
+            options={TRANSCRIPTION_STYLES}
+            disabled={busy}
+            onChange={styleStore.set}
+          />
+        )}
       </div>
 
       <p className="muted voice-status" role="status" aria-live="polite">
-        {status}
+        {engine.status}
       </p>
-      {interim && (
+      {isBrowser && browser.interim && (
         <p className="voice-interim" aria-hidden="true">
-          Hearing: {interim}
+          Hearing: {browser.interim}
         </p>
       )}
-      {error && (
+      {engine.error && (
         <p className="error" role="alert">
-          {error}
+          {engine.error}
         </p>
       )}
     </div>
