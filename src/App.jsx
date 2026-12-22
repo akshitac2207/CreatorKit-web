@@ -12,6 +12,7 @@ import { AnalyticsPage } from './pages/AnalyticsPage.jsx'
 import { ReviewPage } from './pages/ReviewPage.jsx'
 import { LandingPage } from './pages/LandingPage.jsx'
 import { AccountPage } from './pages/AccountPage.jsx'
+import { VideosPage } from './pages/VideosPage.jsx'
 import { PrivacyPage } from './pages/PrivacyPage.jsx'
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/settings/account" element={<AccountPage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
         <Route path="/review" element={<ReviewPage />} />
+        <Route path="/videos" element={<VideosPage />} />
         <Route element={<RequireProfile />}>
           <Route path="/ideas" element={<IdeaBoardPage />} />
           <Route path="/repurpose" element={<RepurposePage />} />

@@ -77,6 +77,9 @@ export function HomePage() {
             <Link className="button" to="/review">
               Weekly review
             </Link>
+            <Link className="button" to="/videos">
+              Videos
+            </Link>
             <Link className="button" to="/analytics">
               Analytics
             </Link>
