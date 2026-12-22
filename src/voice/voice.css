@@ -1,0 +1,44 @@
+.voice-input {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.voice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.voice-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.voice-button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.voice-language {
+  max-width: 100%;
+}
+
+.voice-status,
+.voice-interim,
+.voice-input .error {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.voice-status:empty {
+  display: none;
+}
+
+.voice-interim {
+  font-style: italic;
+  color: var(--muted);
+}
