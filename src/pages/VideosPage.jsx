@@ -375,21 +375,32 @@ export function VideosPage() {
   const [reservedId, setReservedId] = useState(null)
   const headingRef = useRef(null)
 
-  const refresh = useCallback(async () => {
-    try {
-      const data = await withAuth((token) => api.listVideos(token))
-      setVideos(data.videos)
-      setLoadError('')
-    } catch (err) {
-      if (err.status !== 401) setLoadError(err.message)
-    } finally {
-      setLoaded(true)
-    }
-  }, [withAuth])
+  // Resolves with the outcome, or null when the session ended (the route guards take over).
+  const fetchList = useCallback(
+    () =>
+      withAuth((token) => api.listVideos(token))
+        .then((data) => ({ videos: data.videos, error: '' }))
+        .catch((err) => (err.status === 401 ? null : { error: err.message })),
+    [withAuth],
+  )
+
+  const show = useCallback((result) => {
+    if (result?.videos) setVideos(result.videos)
+    if (result) setLoadError(result.error)
+    setLoaded(true)
+  }, [])
+
+  const refresh = useCallback(() => fetchList().then(show), [fetchList, show])
 
   useEffect(() => {
-    refresh()
-  }, [refresh])
+    let cancelled = false
+    fetchList().then((result) => {
+      if (!cancelled) show(result)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [fetchList, show])
 
   // The upload being made now is shown by the upload panel, not as an incomplete video.
   const listed = videos.filter((video) => video.id !== reservedId)
