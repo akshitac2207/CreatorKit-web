@@ -99,6 +99,7 @@ describe('transcribeRecording', () => {
     setup([job('done', { result: { text: '   ' } })])
     const { error } = await finish(run())
     expect(error.code).toBe('empty')
+    expect(error.message).toBe('No speech was detected. Please try again, closer to the microphone.')
   })
 
   test('tolerates a failed poll, but gives up after three in a row', async () => {

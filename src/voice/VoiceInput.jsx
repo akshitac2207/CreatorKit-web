@@ -49,8 +49,8 @@ function Choice({ label, name, value, options, disabled, onChange }) {
 // added at the cursor; what has been typed is never removed.
 //
 // Two modes, offered when the browser supports them:
-//   Browser speech  the browser's own recognition, in English, Hindi or Telugu.
-//   Roman letters   a recording of up to 60 seconds, transcribed by CreatorKit, written in Roman
+//   Quick (browser)  the browser's own recognition, in English, Hindi or Telugu.
+//   Recorded         a recording of up to 60 seconds, transcribed by CreatorKit, written in Roman
 //                   letters, the native script or English. Needs a signed-in user.
 // Renders nothing if neither is available.
 export function VoiceInput({ fieldRef, value, onChange, label, maxLength }) {

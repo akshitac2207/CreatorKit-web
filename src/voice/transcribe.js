@@ -15,7 +15,7 @@ export const TRANSCRIBE_MESSAGES = {
   stopped: 'The transcription service does not appear to be running. Please try again later.',
   slow: 'The transcription is taking longer than expected. Please try again.',
   unreachable: 'The progress of the transcription could not be checked. Check your connection and try again.',
-  empty: 'No speech was detected in the recording. Check that your microphone is working, then try again.',
+  empty: 'No speech was detected. Please try again, closer to the microphone.',
 }
 
 export class TranscriptionError extends Error {

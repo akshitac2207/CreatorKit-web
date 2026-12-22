@@ -7,7 +7,7 @@ import { beginSession, endSession } from './voiceSession.js'
 const FALLBACK_MESSAGE = 'The recording could not be transcribed. Please try again.'
 const LIMIT_STATUS = `Stopped. Recording stops automatically after ${MAX_RECORDING_MS / 1000} seconds.`
 
-// Dictation by recording the microphone and having the API transcribe it ("Roman letters" mode).
+// Dictation by recording the microphone and having the API transcribe it ("Recorded" mode).
 // phase: idle | starting | recording | transcribing. The text is inserted when the transcription
 // finishes, at the cursor noted when recording began (or where the person is typing).
 export function useRecordedDictation({ insertion, style, withAuth }) {

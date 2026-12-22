@@ -76,20 +76,23 @@ describe('Roman letters mode: which modes are offered', () => {
     expect(screen.queryByRole('combobox', { name: /language/i })).toBeNull()
     const style = screen.getByRole('combobox', { name: 'Voice input style for Notes' })
     expect([...style.options].map((o) => [o.value, o.textContent])).toEqual([
-      ['roman', 'Roman letters'],
+      ['roman', 'Roman letters (Hinglish, Tenglish)'],
       ['native', 'Native script'],
-      ['english', 'English'],
+      ['english', 'English only'],
     ])
     expect(style.value).toBe('roman')
   })
 
-  test('where both are possible, a mode choice appears: Browser speech or Roman letters', () => {
+  test('where both are possible, a mode choice appears: Quick (browser) or Recorded', () => {
     FakeRecognition.install()
     server()
     signedIn(<Harness />)
 
     const mode = screen.getByRole('combobox', { name: 'Voice input mode for Notes' })
-    expect([...mode.options].map((o) => o.textContent)).toEqual(['Browser speech', 'Roman letters'])
+    expect([...mode.options].map((o) => o.textContent)).toEqual([
+      'Quick (browser)',
+      'Recorded (Roman letters, Hindi, Telugu)',
+    ])
     expect(mode.value).toBe('browser')
     expect(screen.getByRole('combobox', { name: 'Voice input language for Notes' })).toBeTruthy()
     expect(screen.queryByRole('combobox', { name: /style/i })).toBeNull()
@@ -318,13 +321,22 @@ describe('Roman letters mode: errors', () => {
     expect(mic().disabled).toBe(false)
   })
 
-  test('a recording with no speech in it', async () => {
-    server({ polls: [job('done', { result: { text: '' } })] })
-    signedIn(<Harness />)
+  test.each([
+    ['an empty transcript', ''],
+    ['a transcript of only spaces and line breaks', '  \n  '],
+  ])('%s: says so and inserts nothing', async (name, text) => {
+    server({ polls: [job('done', { result: { text } })] })
+    signedIn(<Harness initial="Grow followers" />)
+    field().setSelectionRange(4, 4)
+    const changed = vi.spyOn(HTMLInputElement.prototype, 'setSelectionRange')
+
     await record()
-    expect(await alertText()).toBe(
-      'No speech was detected in the recording. Check that your microphone is working, then try again.',
-    )
+
+    expect(await alertText()).toBe('No speech was detected. Please try again, closer to the microphone.')
+    expect(field().value).toBe('Grow followers')
+    expect(screen.getByRole('status').textContent).toBe('Stopped')
+    expect(mic().disabled).toBe(false)
+    expect(changed).not.toHaveBeenCalled() // the cursor was not moved either
   })
 
   test('text typed before and during the recording survives an error, and a new attempt clears the message', async () => {
