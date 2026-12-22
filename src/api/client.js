@@ -119,3 +119,21 @@ export const exportMyData = (token) => request('/me/export', { token })
 // Permanently deletes the account and its data. The password confirms the request.
 export const deleteMyData = (token, password) =>
   request('/me', { method: 'DELETE', body: { password }, token })
+
+// Video URLs from the local API storage are relative to the API; S3 URLs are absolute.
+export const resolveUrl = (url) => (url.startsWith('/') ? `${BASE_URL}${url}` : url)
+
+export const listVideos = (token) => request('/videos', { token })
+
+export const createVideoUpload = (token, { contentType, sizeBytes, durationSeconds }) =>
+  request('/videos/upload-url', {
+    method: 'POST',
+    body: { contentType, sizeBytes, durationSeconds, thumbnailType: 'image/jpeg' },
+    token,
+  })
+
+export const completeVideo = (token, id) =>
+  request(`/videos/${encodeURIComponent(id)}/complete`, { method: 'POST', token })
+
+export const deleteVideo = (token, id) =>
+  request(`/videos/${encodeURIComponent(id)}`, { method: 'DELETE', token })
