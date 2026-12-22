@@ -1114,3 +1114,21 @@ input[type='radio']:focus-visible, input[type='checkbox']:focus-visible { outlin
 .style-option .hint {
   margin-left: 26px;
 }
+
+.source-quote {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.source-quote figcaption {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.source-quote blockquote {
+  margin: 4px 0 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent);
+  font-style: italic;
+}

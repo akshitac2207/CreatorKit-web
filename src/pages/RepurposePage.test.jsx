@@ -17,6 +17,7 @@ const drafts = [2, 1, 3].map((n) => ({
   caption: `Caption ${n}`,
   hashtags: ['#fitness'],
   postId: `p${n}`,
+  sourceQuote: `Quote ${n} taken from the transcript`,
 }))
 
 const job = (status, extra = {}) => ({
@@ -102,6 +103,24 @@ describe('RepurposePage', () => {
     const [[, options]] = callsTo(fetch, 'POST', '/api/jobs')
     expect(JSON.parse(options.body)).toEqual({ type: 'repurpose', count: 3, text: 'My long transcript.' })
     expect(localStorage.getItem(JOB_KEY)).toBe('r1')
+  })
+
+  test('shows each post\'s source quote beneath it, and nothing for a post without one', async () => {
+    const withoutQuote = { ...drafts[2], sourceQuote: undefined } // day 3
+    setup({ statuses: [job('done', { result: { posts: [drafts[1], drafts[0], withoutQuote] } })] })
+    renderApp('/repurpose', { auth })
+    fireEvent.change(screen.getByLabelText('Transcript or blog post'), { target: { value: 'My long transcript.' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Create posts' }))
+
+    const board = await screen.findByRole('region', { name: 'Repurposed posts' })
+    const [first, second, third] = within(board).getAllByRole('article')
+    expect(within(first).getByText('“Quote 1 taken from the transcript”')).toBeTruthy()
+    expect(within(first).getByText('Source quote')).toBeTruthy()
+    expect(within(second).getByText('“Quote 2 taken from the transcript”')).toBeTruthy()
+    expect(within(third).queryByText('Source quote')).toBeNull()
+    // The quote comes after the post's own content.
+    const quote = within(first).getByText('Source quote').closest('figure')
+    expect(first.lastElementChild).toBe(quote)
   })
 
   test('file upload: reserves an upload, sends the file, then creates the job', async () => {

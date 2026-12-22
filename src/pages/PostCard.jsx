@@ -44,6 +44,13 @@ export function PostCard({ post, label = `Day ${post.day}` }) {
           </dd>
         </dl>
       </details>
+
+      {post.sourceQuote && (
+        <figure className="source-quote">
+          <figcaption>Source quote</figcaption>
+          <blockquote>“{post.sourceQuote}”</blockquote>
+        </figure>
+      )}
     </article>
   )
 }
