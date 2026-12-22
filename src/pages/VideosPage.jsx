@@ -7,6 +7,7 @@ import { readVideoMetadata } from '../videos/inspect.js'
 import { KEEP_DAYS, MAX_VIDEOS, MAX_VIDEO_SECONDS, maxVideoMb } from '../videos/limits.js'
 import { discardUpload, newUploadJob, runUpload } from '../videos/uploadVideo.js'
 import { checkDuration, checkFile, videoContentType } from '../videos/validate.js'
+import { ReachScorePanel } from '../videos/ReachScorePanel.jsx'
 import { UploadCancelled } from '../videos/xhrUpload.js'
 import './videos.css'
 
@@ -256,6 +257,7 @@ function UploadPanel({ count, onUploaded, onReserved }) {
 function VideoRow({ video, onDeleted, onLinkExpired }) {
   const { withAuth } = useAuth()
   const [playing, setPlaying] = useState(false)
+  const [scoring, setScoring] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
@@ -351,6 +353,16 @@ function VideoRow({ video, onDeleted, onLinkExpired }) {
                 {playing ? 'Close player' : 'Play'}
               </button>
             )}
+            {ready && (
+              <button
+                type="button"
+                aria-expanded={scoring}
+                aria-label={`${scoring ? 'Hide the Reach Score for the' : 'Get a Reach Score for the'} ${description}`}
+                onClick={() => setScoring((value) => !value)}
+              >
+                {scoring ? 'Hide Reach Score' : 'Reach Score'}
+              </button>
+            )}
             <button
               type="button"
               className="danger"
@@ -361,6 +373,8 @@ function VideoRow({ video, onDeleted, onLinkExpired }) {
             </button>
           </div>
         )}
+
+        {scoring && ready && <ReachScorePanel video={video} />}
       </div>
     </li>
   )
@@ -411,7 +425,7 @@ export function VideosPage() {
         <header className="card wide">
           <p className="brand">CreatorKit</p>
           <h1>Videos</h1>
-          <p className="muted">Upload a short video, then play or delete it here.</p>
+          <p className="muted">Upload a short video, get its Reach Score, then play or delete it here.</p>
           <p className="muted">
             <Link to="/home">Return to your studio</Link>
           </p>

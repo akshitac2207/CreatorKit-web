@@ -137,3 +137,12 @@ export const completeVideo = (token, id) =>
 
 export const deleteVideo = (token, id) =>
   request(`/videos/${encodeURIComponent(id)}`, { method: 'DELETE', token })
+
+// Step 7: score one uploaded reel. The API returns the existing analysis for the same video
+// and caption unless fresh is true.
+export const createAnalyzeJob = (token, videoId, { caption = '', fresh = false } = {}) =>
+  request('/jobs', {
+    method: 'POST',
+    body: { type: 'analyze', videoId, caption, ...(fresh ? { fresh: true } : {}) },
+    token,
+  })

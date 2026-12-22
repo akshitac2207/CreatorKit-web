@@ -22,3 +22,8 @@ export function stepStates(progress, steps = PLAN_STEPS) {
 export const stepByKey = (key, steps = PLAN_STEPS) => steps.find((s) => s.key === key)
 
 export const REVIEW_STEPS = [{ key: 'reviewer', agent: 'Reviewer', task: 'Reading your logged results' }]
+
+export const REEL_STEPS = [
+  { key: 'watcher', agent: 'Reel watcher', task: 'Sending your video to the model' },
+  { key: 'scorer', agent: 'Reach scorer', task: 'Scoring watch time, sends and likes' },
+]

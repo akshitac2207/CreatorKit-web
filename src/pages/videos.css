@@ -131,3 +131,74 @@
     transition: none;
   }
 }
+
+/* Step 7: Reach Score */
+.reach-panel {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 2px dashed var(--ink, #0b0a09);
+}
+.reach-panel textarea {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+.reach-total {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0 1rem;
+}
+.reach-number {
+  font-family: var(--ck-serif, serif);
+  font-size: 3.2rem;
+  line-height: 1;
+  min-width: 4.5rem;
+  text-align: center;
+  padding: 0.4rem 0.6rem;
+  border: 2.5px solid var(--ink, #0b0a09);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 rgba(11, 10, 9, 0.18);
+  background: var(--surface, #f6ecd6);
+}
+.reach-title {
+  display: block;
+  font-weight: 700;
+}
+.reach-disclaimer {
+  display: block;
+  font-size: 0.85rem;
+}
+.reach-signals {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.reach-signal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.reach-signal-head h5 {
+  margin: 0;
+  font-size: 1rem;
+}
+.reach-signal-score {
+  font-weight: 700;
+}
+.reach-signal p {
+  margin: 0.35rem 0 0;
+}
+.reach-signal.good .meter-fill,
+.reach-total.good .reach-number {
+  background-color: #3f6b3a;
+  color: #f6ecd6;
+}
+.reach-signal.ok .meter-fill {
+  background-color: #7a5a28;
+}
+.reach-signal.low .meter-fill,
+.reach-total.low .reach-number {
+  background-color: var(--accent, #711a11);
+  color: #f6ecd6;
+}
