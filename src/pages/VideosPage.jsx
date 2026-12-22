@@ -444,7 +444,7 @@ export function VideosPage() {
             <p className="muted">You have not uploaded any videos.</p>
           )}
           {listed.length > 0 && (
-            <ul className="video-list">
+            <ul className="video-list" aria-labelledby="video-list">
               {listed.map((video) => (
                 <VideoRow
                   key={video.id}
