@@ -42,6 +42,16 @@ export function PrivacyPage() {
           </p>
         </section>
 
+        <section aria-labelledby="privacy-voice">
+          <h2 id="privacy-voice">Voice input</h2>
+          <p>
+            Voice input is optional. If you use it, then, depending on your browser, the audio may
+            be sent to the browser provider&rsquo;s speech recognition service for transcription; in
+            Chrome, that service is provided by Google. CreatorKit does not receive or store the
+            audio. It receives only the text that you choose to submit.
+          </p>
+        </section>
+
         <section aria-labelledby="privacy-delete">
           <h2 id="privacy-delete">Obtaining and deleting your data</h2>
           <p>

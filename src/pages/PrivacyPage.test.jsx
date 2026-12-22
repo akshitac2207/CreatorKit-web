@@ -14,6 +14,15 @@ describe('PrivacyPage', () => {
     expect(screen.getByText(/Google\s+Gemini/)).toBeTruthy()
   })
 
+  test('explains that voice input may send audio to the browser provider', () => {
+    renderApp('/privacy')
+    expect(screen.getByRole('heading', { name: 'Voice input' })).toBeTruthy()
+    const text = document.body.textContent.replace(/\s+/g, ' ')
+    expect(text).toContain('depending on your browser, the audio may be sent to the browser provider')
+    expect(text).toContain('in Chrome, that service is provided by Google')
+    expect(text).toContain('CreatorKit does not receive or store the audio')
+  })
+
   test('shows the contact address from VITE_CONTACT_EMAIL', () => {
     vi.stubEnv('VITE_CONTACT_EMAIL', 'privacy@example.org')
     renderApp('/privacy')
