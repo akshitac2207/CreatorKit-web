@@ -44,12 +44,19 @@ export function PrivacyPage() {
 
         <section aria-labelledby="privacy-voice">
           <h2 id="privacy-voice">Voice input</h2>
-          <p>
-            Voice input is optional. If you use it, then, depending on your browser, the audio may
-            be sent to the browser provider&rsquo;s speech recognition service for transcription; in
-            Chrome, that service is provided by Google. CreatorKit does not receive or store the
-            audio. It receives only the text that you choose to submit.
-          </p>
+          <p>Voice input is optional, and it has two modes.</p>
+          <ul>
+            <li>
+              <strong>Browser speech.</strong> Depending on your browser, the audio may be sent to
+              the browser provider&rsquo;s speech recognition service for transcription; in Chrome,
+              that service is provided by Google. CreatorKit does not receive or store this audio.
+              It receives only the text that you choose to submit.
+            </li>
+            <li>
+              <strong>Roman letters.</strong> Your recording is sent through CreatorKit to the Google
+              Gemini service for transcription, and it is deleted afterwards.
+            </li>
+          </ul>
         </section>
 
         <section aria-labelledby="privacy-delete">
