@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import * as api from '../api/client.js'
 import { AddToCalendar } from '../calendar/AddToCalendar.jsx'
@@ -6,6 +6,7 @@ import { FailedStep, JobProgress } from '../jobs/JobProgress.jsx'
 import { REPURPOSE_STEPS } from '../jobs/planSteps.js'
 import { useAgentJob } from '../jobs/useAgentJob.js'
 import { PostCard } from './PostCard.jsx'
+import { VoiceInput } from '../voice/VoiceInput.jsx'
 
 const MAX_TEXT = 50_000
 const MAX_FILE_BYTES = 2 * 1024 * 1024
@@ -39,6 +40,7 @@ function checkInput({ mode, text, file }) {
 
 function SourceForm({ form, setForm, onSubmit, disabled }) {
   const [problem, setProblem] = useState('')
+  const textRef = useRef(null)
   const set = (changes) => {
     setProblem('')
     setForm((f) => ({ ...f, ...changes }))
@@ -84,6 +86,7 @@ function SourceForm({ form, setForm, onSubmit, disabled }) {
           <label className="field">
             <span>Transcript or blog post</span>
             <textarea
+              ref={textRef}
               value={form.text}
               onChange={(e) => set({ text: e.target.value })}
               rows={12}
@@ -91,6 +94,13 @@ function SourceForm({ form, setForm, onSubmit, disabled }) {
               placeholder="Paste a video transcript or a blog post…"
             />
           </label>
+          <VoiceInput
+            fieldRef={textRef}
+            value={form.text}
+            onChange={(text) => set({ text })}
+            label="Transcript or blog post"
+            maxLength={MAX_TEXT}
+          />
           <span className="muted hint">
             {form.text.length.toLocaleString()} / {MAX_TEXT.toLocaleString()} characters
           </span>

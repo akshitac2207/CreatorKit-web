@@ -10,7 +10,9 @@ export class ApiError extends Error {
 
 export async function request(path, { method = 'GET', body, token } = {}) {
   const headers = {}
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  // A FormData body sets its own multipart Content-Type, boundary included.
+  const isForm = typeof FormData !== 'undefined' && body instanceof FormData
+  if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json'
   if (token) headers.Authorization = `Bearer ${token}`
 
   let res
@@ -18,7 +20,7 @@ export async function request(path, { method = 'GET', body, token } = {}) {
     res = await fetch(`${BASE_URL}${path}`, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined || isForm ? body : JSON.stringify(body),
     })
   } catch {
     throw new ApiError(0, "Can't reach the server. Check your connection and try again.")
@@ -146,3 +148,12 @@ export const createAnalyzeJob = (token, videoId, { caption = '', fresh = false }
     body: { type: 'analyze', videoId, caption, ...(fresh ? { fresh: true } : {}) },
     token,
   })
+
+// Queues a transcription of a short recording. `style` is roman, native or english. The answer
+// is a job: read it with getJob until it is done, and its result is { text }.
+export function transcribeVoice(token, audio, style) {
+  const form = new FormData()
+  form.append('style', style)
+  form.append('audio', audio)
+  return request('/voice/transcribe', { method: 'POST', body: form, token })
+}

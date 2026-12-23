@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth.js'
+import { VoiceInput } from '../voice/VoiceInput.jsx'
 import { MAX_PLATFORMS, MAX_PLATFORM_LENGTH, PRESET_PLATFORMS, platformLabel } from './platforms.js'
 
 const MAX_TEXT = 100
@@ -11,6 +12,8 @@ export function OnboardingPage() {
 
   const [niche, setNiche] = useState(user?.niche ?? '')
   const [goal, setGoal] = useState(user?.goal ?? '')
+  const nicheRef = useRef(null)
+  const goalRef = useRef(null)
   const [platforms, setPlatforms] = useState(user?.platforms ?? [])
   const [custom, setCustom] = useState('')
   const [error, setError] = useState('')
@@ -65,6 +68,7 @@ export function OnboardingPage() {
         <label className="field">
           <span>Niche</span>
           <input
+            ref={nicheRef}
             value={niche}
             onChange={(e) => setNiche(e.target.value)}
             maxLength={MAX_TEXT}
@@ -72,10 +76,12 @@ export function OnboardingPage() {
             required
           />
         </label>
+        <VoiceInput fieldRef={nicheRef} value={niche} onChange={setNiche} label="Niche" maxLength={MAX_TEXT} />
 
         <label className="field">
           <span>Goal</span>
           <input
+            ref={goalRef}
             value={goal}
             onChange={(e) => setGoal(e.target.value)}
             maxLength={MAX_TEXT}
@@ -83,6 +89,7 @@ export function OnboardingPage() {
             required
           />
         </label>
+        <VoiceInput fieldRef={goalRef} value={goal} onChange={setGoal} label="Goal" maxLength={MAX_TEXT} />
 
         <fieldset className="field">
           <legend>Platforms</legend>

@@ -70,11 +70,86 @@ describe('BrandVoicePage', () => {
     expect(await screen.findByText(/Saved\./)).toBeTruthy()
     expect(putBody(fetch)).toEqual({
       tone: 'Calm and kind',
+      contentStyle: 'english',
       samplePhrases: ['Quick one:', 'Let me show you'],
       wordsToAvoid: ['Grind', 'crush it'],
     })
     expect(wordChips()).toEqual(['Grind', 'crush it'])
     expect(screen.getByLabelText('Add words to avoid').value).toBe('')
+  })
+
+  describe('content style', () => {
+    const styleRadio = (name) => screen.getByRole('radio', { name })
+
+    test('offers the five styles, each with a one-line description, English by default', async () => {
+      setup({ voice: empty })
+      renderApp('/settings/voice', { auth })
+      await screen.findByLabelText('Tone')
+
+      const group = screen.getByRole('group', { name: 'Content style' })
+      expect(within(group).getAllByRole('radio').map((r) => r.getAttribute('value'))).toEqual([
+        'english',
+        'hinglish',
+        'tenglish',
+        'hindi_script',
+        'telugu_script',
+      ])
+      expect(styleRadio('English').checked).toBe(true)
+      expect(styleRadio('Hinglish').getAttribute('aria-describedby')).toBe('content-style-hinglish')
+      expect(screen.getByText('Hindi and English mixed, written in Roman letters.')).toBeTruthy()
+      expect(screen.getByText('Telugu and English mixed, written in Roman letters.')).toBeTruthy()
+      expect(screen.getByText('Hindi written in the Devanagari script.')).toBeTruthy()
+      expect(screen.getByText('Telugu written in the Telugu script.')).toBeTruthy()
+    })
+
+    test('shows the saved style, and treats a missing one as English', async () => {
+      setup({ voice: { ...saved, contentStyle: 'tenglish' } })
+      const { unmount } = renderApp('/settings/voice', { auth })
+      await screen.findByLabelText('Tone')
+      expect(styleRadio('Tenglish').checked).toBe(true)
+      unmount()
+
+      setup({ voice: saved }) // an older API answer without contentStyle
+      renderApp('/settings/voice', { auth })
+      await screen.findByLabelText('Tone')
+      expect(styleRadio('English').checked).toBe(true)
+    })
+
+    test('is saved with the voice profile', async () => {
+      const fetch = setup({ voice: empty })
+      renderApp('/settings/voice', { auth })
+      await screen.findByLabelText('Tone')
+
+      fireEvent.click(styleRadio('Hindi script'))
+      fireEvent.click(screen.getByRole('button', { name: 'Save voice' }))
+
+      expect(await screen.findByText(/Saved\./)).toBeTruthy()
+      expect(putBody(fetch)).toMatchObject({ contentStyle: 'hindi_script' })
+    })
+
+    test('the stored style is shown again after saving', async () => {
+      setup({
+        voice: empty,
+        put: (url, body) =>
+          jsonResponse(200, { voice: { tone: '', samplePhrases: [], wordsToAvoid: [], ...body, updatedAt: 'now' } }),
+      })
+      renderApp('/settings/voice', { auth })
+      await screen.findByLabelText('Tone')
+      fireEvent.click(styleRadio('Telugu script'))
+      fireEvent.click(screen.getByRole('button', { name: 'Save voice' }))
+      await screen.findByText(/Saved\./)
+      expect(styleRadio('Telugu script').checked).toBe(true)
+    })
+
+    test('Clear voice sends an empty voice, which returns the style to English', async () => {
+      const fetch = setup({ voice: { ...saved, contentStyle: 'hinglish' } })
+      renderApp('/settings/voice', { auth })
+      await screen.findByLabelText('Tone')
+      fireEvent.click(screen.getByRole('button', { name: 'Clear voice' }))
+
+      await waitFor(() => expect(screen.getByLabelText('Tone').value).toBe(''))
+      expect(putBody(fetch)).toEqual({})
+    })
   })
 
   test('Clear voice saves an empty voice', async () => {
