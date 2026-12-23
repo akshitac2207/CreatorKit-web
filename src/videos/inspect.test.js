@@ -17,6 +17,7 @@ function fakeVideo({ duration = 30, width = 1280, height = 720, onSrc } = {}) {
     removeAttribute: vi.fn(),
     load: vi.fn(),
     emit: (name) => listeners[name]?.(),
+    requestVideoFrameCallback: (callback) => queueMicrotask(callback),
     set currentTime(value) {
       video.seekedTo = value
       queueMicrotask(() => video.emit('seeked'))
@@ -68,6 +69,28 @@ describe('readVideoMetadata', () => {
     expect(video.seekedTo).toBe(1)
     expect(canvas.width).toBe(640)
     expect(canvas.height).toBe(360)
+  })
+
+  test('waits until the frame can be drawn before taking the thumbnail', async () => {
+    let frameArrived
+    const canvas = fakeCanvas([10 * KB])
+    const video = fakeVideo({ onSrc: (v) => queueMicrotask(() => v.emit('loadedmetadata')) })
+    video.requestVideoFrameCallback = (callback) => (frameArrived = callback)
+    stubDocument({ video, canvas })
+
+    const pending = readVideoMetadata(file)
+    await vi.waitFor(() => expect(frameArrived).toBeTypeOf('function'))
+    expect(canvas.qualities).toEqual([])
+
+    frameArrived()
+    expect((await pending).thumbnail.size).toBe(10 * KB)
+  })
+
+  test('still takes the thumbnail when the browser does not announce the frame', async () => {
+    const video = fakeVideo({ onSrc: (v) => queueMicrotask(() => v.emit('loadedmetadata')) })
+    video.requestVideoFrameCallback = undefined
+    stubDocument({ video, canvas: fakeCanvas([10 * KB]) })
+    expect((await readVideoMetadata(file)).thumbnail.size).toBe(10 * KB)
   })
 
   test('seeks to the middle of a video shorter than one second', async () => {

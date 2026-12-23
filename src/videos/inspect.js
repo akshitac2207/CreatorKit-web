@@ -1,11 +1,21 @@
 import { MAX_THUMBNAIL_BYTES, MAX_VIDEO_SECONDS } from './limits.js'
 
 const READ_TIMEOUT_MS = 10_000
+const FRAME_WAIT_MS = 500
 const THUMBNAIL_WIDTH = 640
 const THUMBNAIL_QUALITIES = [0.8, 0.6, 0.4]
 
 const toBlob = (canvas, quality) =>
   new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality))
+
+// Chrome can fire "seeked" just before the new frame can be drawn, and drawing then gives a black
+// picture. Waits for the frame, or FRAME_WAIT_MS if the browser does not announce it.
+function frameReady(video) {
+  return new Promise((resolve) => {
+    setTimeout(resolve, FRAME_WAIT_MS)
+    video.requestVideoFrameCallback?.(() => resolve())
+  })
+}
 
 // Draws the current frame into a JPEG of at most 500 KB, or returns null if that is not possible.
 export async function captureThumbnail(video) {
@@ -65,7 +75,10 @@ export function readVideoMetadata(file, { timeoutMs = READ_TIMEOUT_MS } = {}) {
       if (duration > MAX_VIDEO_SECONDS) return finish()
       video.currentTime = duration > 1 ? 1 : duration / 2
     })
-    video.addEventListener('seeked', async () => finish(await captureThumbnail(video)))
+    video.addEventListener('seeked', async () => {
+      await frameReady(video)
+      if (!finished) finish(await captureThumbnail(video))
+    })
     video.src = url
   })
 }
