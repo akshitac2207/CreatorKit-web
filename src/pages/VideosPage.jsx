@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import * as api from '../api/client.js'
 import { useAuth } from '../auth/useAuth.js'
+import { EditPlanPanel } from '../videos/EditPlanPanel.jsx'
 import { formatDate, formatDuration, formatSize } from '../videos/format.js'
 import { readVideoMetadata } from '../videos/inspect.js'
 import { KEEP_DAYS, MAX_VIDEOS, MAX_VIDEO_SECONDS, maxVideoMb } from '../videos/limits.js'
@@ -258,6 +259,7 @@ function VideoRow({ video, onDeleted, onLinkExpired }) {
   const { withAuth } = useAuth()
   const [playing, setPlaying] = useState(false)
   const [scoring, setScoring] = useState(false)
+  const [planning, setPlanning] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
@@ -363,6 +365,16 @@ function VideoRow({ video, onDeleted, onLinkExpired }) {
                 {scoring ? 'Hide Reach Score' : 'Reach Score'}
               </button>
             )}
+            {ready && (
+              <button
+                type="button"
+                aria-expanded={planning}
+                aria-label={`${planning ? 'Hide the edit plan for the' : 'Plan the edit of the'} ${description}`}
+                onClick={() => setPlanning((value) => !value)}
+              >
+                {planning ? 'Hide edit plan' : 'Edit plan'}
+              </button>
+            )}
             <button
               type="button"
               className="danger"
@@ -375,6 +387,7 @@ function VideoRow({ video, onDeleted, onLinkExpired }) {
         )}
 
         {scoring && ready && <ReachScorePanel video={video} />}
+        {planning && ready && <EditPlanPanel video={video} />}
       </div>
     </li>
   )

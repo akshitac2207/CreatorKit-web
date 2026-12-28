@@ -149,6 +149,15 @@ export const createAnalyzeJob = (token, videoId, { caption = '', fresh = false }
     token,
   })
 
+// Step 8: plan the cuts and effects of one uploaded video. As above, the same video, style and
+// notes return the existing plan unless fresh is true.
+export const createEditJob = (token, videoId, { style = 'dance', notes = '', fresh = false } = {}) =>
+  request('/jobs', {
+    method: 'POST',
+    body: { type: 'edit', videoId, style, notes, ...(fresh ? { fresh: true } : {}) },
+    token,
+  })
+
 // Queues a transcription of a short recording. `style` is roman, native or english. The answer
 // is a job: read it with getJob until it is done, and its result is { text }.
 export function transcribeVoice(token, audio, style) {

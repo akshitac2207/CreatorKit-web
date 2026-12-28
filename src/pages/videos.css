@@ -52,6 +52,7 @@
 }
 
 .thumb {
+  align-self: flex-start;
   width: 160px;
   aspect-ratio: 16 / 9;
   object-fit: cover;
@@ -138,6 +139,15 @@
   padding-top: 1rem;
   border-top: 2px dashed var(--ink, #0b0a09);
 }
+.reach-panel label {
+  display: block;
+}
+.reach-panel select {
+  margin: 0.35rem 0 0.9rem;
+}
+.reach-panel form .actions {
+  margin: 0.75rem 0;
+}
 .reach-panel textarea {
   width: 100%;
   margin-top: 0.35rem;
@@ -201,4 +211,57 @@
 .reach-total.low .reach-number {
   background-color: var(--accent, #711a11);
   color: #f6ecd6;
+}
+
+/* Step 8: edit plan */
+.edit-list {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+.edit-item {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+}
+.edit-item p {
+  margin: 0;
+}
+.edit-when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+.edit-time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.edit-kind {
+  padding: 0.1rem 0.5rem;
+  border: 1.5px solid var(--ink, #0b0a09);
+  border-radius: 2px;
+  font-size: 0.85rem;
+}
+.edit-item.cut .edit-kind {
+  background: var(--accent, #711a11);
+  color: #f6ecd6;
+}
+.edit-item .edit-do {
+  font-weight: 600;
+}
+.edit-item .edit-text {
+  margin: 0.25rem 0;
+}
+@media (max-width: 520px) {
+  .edit-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .edit-when {
+    flex-direction: row;
+    align-items: center;
+  }
 }

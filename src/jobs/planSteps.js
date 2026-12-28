@@ -27,3 +27,8 @@ export const REEL_STEPS = [
   { key: 'watcher', agent: 'Reel watcher', task: 'Sending your video to the model' },
   { key: 'scorer', agent: 'Reach scorer', task: 'Scoring watch time, sends and likes' },
 ]
+
+export const EDIT_STEPS = [
+  { key: 'watcher', agent: 'Reel watcher', task: 'Sending your video to the model' },
+  { key: 'editor', agent: 'Edit planner', task: 'Timing cuts, effects and text' },
+]
