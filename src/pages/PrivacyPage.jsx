@@ -24,20 +24,30 @@ export function PrivacyPage() {
             </li>
             <li>
               <strong>Content you create.</strong> The plans, ideas, scripts and captions generated
-              for you, your calendar entries, your brand voice settings and the results you record.
+              for you, your calendar entries, your brand voice and identity settings, and the results
+              you record.
             </li>
             <li>
               <strong>Files you upload.</strong> Videos and other files that you upload so that they
               may be repurposed.
             </li>
+            <li>
+              <strong>Your Instagram connection, if you make one.</strong> Your Instagram username and
+              account number, an encrypted access token, and the status and results of the reels you
+              post through CreatorKit.
+            </li>
           </ul>
         </section>
 
         <section aria-labelledby="privacy-ai">
-          <h2 id="privacy-ai">Processing by an AI service</h2>
+          <h2 id="privacy-ai">Processing by AI services</h2>
           <p>
-            Text and videos that you submit are sent to an artificial intelligence service, Google
-            Gemini, in order to produce the content you request. Please do not submit material that
+            Text that you submit, with your profile, settings and recorded results, is sent to an
+            artificial intelligence service in order to produce the content you request. Depending
+            on availability, this is Groq, OpenRouter (which passes it to the company running the
+            chosen model) or Google Gemini. Videos and voice recordings are sent only to Google
+            Gemini. Some free AI services may keep what they receive and use it to improve their
+            products. Please do not submit material that
             you are not entitled to share, or that contains personal data about other people.
           </p>
         </section>
@@ -57,6 +67,20 @@ export function PrivacyPage() {
               Gemini service for transcription, and it is deleted afterwards.
             </li>
           </ul>
+        </section>
+
+        <section aria-labelledby="privacy-instagram">
+          <h2 id="privacy-instagram">Instagram and trends</h2>
+          <p>
+            If you connect Instagram, CreatorKit posts a reel only when you press Post now, and it
+            reads results only when you ask for them. You can disconnect at any time from{' '}
+            <Link to="/settings/instagram">Instagram settings</Link>, which deletes our access.
+            Reels that are already on Instagram stay there until you delete them on Instagram.
+          </p>
+          <p>
+            If you choose a city, trending searches are fetched from Google Trends. Nothing about you
+            is sent with that request.
+          </p>
         </section>
 
         <section aria-labelledby="privacy-delete">

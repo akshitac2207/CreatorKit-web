@@ -14,6 +14,14 @@ describe('PrivacyPage', () => {
     expect(screen.getAllByText(/Google\s+Gemini/).length).toBeGreaterThanOrEqual(1)
   })
 
+  test('names every AI service text can go to, and what connecting Instagram stores', () => {
+    renderApp('/privacy')
+    const text = document.body.textContent.replace(/\s+/g, ' ')
+    for (const name of ['Groq', 'OpenRouter', 'Google Gemini']) expect(text).toContain(name)
+    expect(text).toContain('an encrypted access token')
+    expect(text).toContain('only when you press Post now')
+  })
+
   test('explains both voice input modes: browser speech, and Roman letters through Gemini', () => {
     renderApp('/privacy')
     expect(screen.getByRole('heading', { name: 'Voice input' })).toBeTruthy()

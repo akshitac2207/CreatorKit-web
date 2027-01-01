@@ -5,6 +5,7 @@ import { useAuth } from '../auth/useAuth.js'
 import {
   REMINDER_OPTIONS,
   addDays,
+  formatIndiaTime,
   fromInputs,
   reminderFor,
   startOfWeek,
@@ -24,6 +25,7 @@ export function AddToCalendar({ posts, label = 'Add week to calendar' }) {
   const [error, setError] = useState(null)
   const [added, setAdded] = useState(null)
 
+  const firstAt = fromInputs(startDate, time)
   const schedulable = posts.filter((p) => p.postId)
 
   async function handleSubmit(event) {
@@ -90,6 +92,7 @@ export function AddToCalendar({ posts, label = 'Add week to calendar' }) {
           ))}
         </select>
       </label>
+      {firstAt && <p className="muted hint">First post at {formatIndiaTime(firstAt)} in India (IST).</p>}
       <div className="actions">
         <button type="submit" className="primary" disabled={pending}>
           {pending ? 'Adding…' : `Add ${schedulable.length} posts`}

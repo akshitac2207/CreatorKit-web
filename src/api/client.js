@@ -166,3 +166,28 @@ export function transcribeVoice(token, audio, style) {
   form.append('audio', audio)
   return request('/voice/transcribe', { method: 'POST', body: form, token })
 }
+
+// Who the creator is and what they post about; plans read it.
+export const getIdentity = (token) => request('/profile/identity', { token })
+export const saveIdentity = (token, identity) =>
+  request('/profile/identity', { method: 'PUT', body: identity, token })
+// Trends, places and dates for the saved city, or null.
+export const getLocal = (token) => request('/profile/local', { token })
+
+// Reach and best posting time, worked out by the API from logged results.
+export const getInsights = (token) => request('/insights', { token })
+export const createRecoverJob = (token) =>
+  request('/jobs', { method: 'POST', body: { type: 'recover' }, token })
+
+export const getInstagram = (token) => request('/instagram', { token })
+export const startInstagramConnect = (token) => request('/instagram/connect', { method: 'POST', token })
+export const finishInstagramConnect = (token, code, state) =>
+  request('/instagram/callback', { method: 'POST', body: { code, state }, token })
+export const disconnectInstagram = (token) => request('/instagram', { method: 'DELETE', token })
+// The latest attempt to post this on Instagram. Asking also moves the attempt along.
+export const getInstagramPost = (token, postId) =>
+  request(`/instagram/posts?postId=${encodeURIComponent(postId)}`, { token })
+export const createInstagramPost = (token, { postId, videoId, caption }) =>
+  request('/instagram/posts', { method: 'POST', body: { postId, videoId, caption }, token })
+export const pullInstagramResults = (token, id) =>
+  request(`/instagram/posts/${encodeURIComponent(id)}/results`, { method: 'POST', token })

@@ -86,6 +86,12 @@ export function HomePage() {
             <Link className="button" to="/settings/voice">
               Brand voice
             </Link>
+            <Link className="button" to="/settings/identity">
+              Your identity
+            </Link>
+            <Link className="button" to="/settings/instagram">
+              Instagram
+            </Link>
             <Link className="button" to="/onboarding">
               Edit profile
             </Link>

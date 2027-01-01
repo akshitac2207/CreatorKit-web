@@ -9,6 +9,10 @@ export function PostCard({ post, label = `Day ${post.day}` }) {
       </p>
       <h2>{post.idea}</h2>
       <p className="hook">“{post.hook}”</p>
+      {post.pillar && <p className="muted">Topic: {post.pillar}</p>}
+      {post.repeat_of && (
+        <p className="voice-warning">Close to an earlier post: “{post.repeat_of}”</p>
+      )}
       {post.voice_warnings?.length > 0 && (
         <p className="voice-warning">Uses avoided words: {post.voice_warnings.join(', ')}</p>
       )}

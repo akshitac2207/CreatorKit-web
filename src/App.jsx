@@ -13,6 +13,8 @@ import { ReviewPage } from './pages/ReviewPage.jsx'
 import { LandingPage } from './pages/LandingPage.jsx'
 import { AccountPage } from './pages/AccountPage.jsx'
 import { VideosPage } from './pages/VideosPage.jsx'
+import { IdentityPage } from './pages/IdentityPage.jsx'
+import { InstagramCallbackPage, InstagramPage } from './instagram/InstagramPage.jsx'
 import { PrivacyPage } from './pages/PrivacyPage.jsx'
 
 export default function App() {
@@ -29,6 +31,9 @@ export default function App() {
         <Route path="/home" element={<HomePage />} />
         <Route path="/calendar" element={<CalendarPage />} />
         <Route path="/settings/voice" element={<BrandVoicePage />} />
+        <Route path="/settings/identity" element={<IdentityPage />} />
+        <Route path="/settings/instagram" element={<InstagramPage />} />
+        <Route path="/instagram/callback" element={<InstagramCallbackPage />} />
         <Route path="/settings/account" element={<AccountPage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
         <Route path="/review" element={<ReviewPage />} />

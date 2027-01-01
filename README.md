@@ -24,6 +24,16 @@ Set in `.env` (see `.env.example`). Never commit `.env`.
 | --- | --- | --- |
 | `VITE_API_URL` | `http://localhost:4000` | Base URL the browser uses for API calls. Unset, the browser calls the API directly, which must list this app's origin in its `CORS_ORIGIN`. Set to `/api` to go through the Vite dev proxy instead. Read at build time. |
 | `API_PROXY_TARGET` | `http://localhost:4000` | Where the Vite dev proxy forwards `/api/*` requests (dev server only). |
+| `VITE_CONTACT_EMAIL` | (empty) | Contact address on the privacy page. |
+
+## Screens added in steps 9 to 13
+
+- **Your identity** (`/settings/identity`): who you are, your topics, what never to post, your city.
+- **Analytics**: whether your reach dropped, help recovering, and your best posting time in IST.
+- **Instagram** (`/settings/instagram`, `/instagram/callback`): connect an account. Posting and
+  results are inside a calendar entry, once an account is connected.
+
+`Dockerfile` and `Caddyfile` build the site for production; see `docs/DEPLOY.md` in CreatorKit-api.
 
 ## Run
 

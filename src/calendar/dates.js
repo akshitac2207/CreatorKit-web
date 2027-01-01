@@ -56,6 +56,10 @@ export function sameDay(a, b) {
   )
 }
 
+// "7:00 pm" in India for an instant, whatever the browser's own time zone.
+export const formatIndiaTime = (date) =>
+  date.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' })
+
 export function reminderFor(scheduledAt, minutes) {
   return minutes > 0 ? new Date(scheduledAt.getTime() - minutes * 60_000) : null
 }

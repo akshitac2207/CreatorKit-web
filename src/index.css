@@ -1132,3 +1132,9 @@ input[type='radio']:focus-visible, input[type='checkbox']:focus-visible { outlin
   border-left: 3px solid var(--accent);
   font-style: italic;
 }
+
+.reach-check { max-width: none; margin-bottom: 20px; }
+.reach-check p { margin: 0; }
+.reach-check ol { margin: 8px 0 0; padding-left: 1.3em; }
+.reach-check li + li { margin-top: 8px; }
+.reach-check .suggestions { padding: 0; }

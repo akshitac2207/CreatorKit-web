@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import * as api from '../api/client.js'
 import { useAuth } from '../auth/useAuth.js'
 import { formatDateTime } from '../calendar/dates.js'
+import { ReachPanel } from '../reach/ReachPanel.jsx'
 
 const formatCount = (n) => n.toLocaleString()
 
@@ -65,6 +66,8 @@ export function AnalyticsPage() {
           </p>
         </section>
       )}
+
+      {logs?.length > 0 && <ReachPanel />}
 
       {logs?.length > 0 && (
         <div className="table-wrap">

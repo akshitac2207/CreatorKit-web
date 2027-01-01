@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import * as api from '../api/client.js'
 import { useAuth } from '../auth/useAuth.js'
+import { PostToInstagram } from '../instagram/PostToInstagram.jsx'
 import { ResultsPanel } from './ResultsPanel.jsx'
 import { REMINDER_OPTIONS, fromInputs, reminderFor, toDateInput, toTimeInput } from './dates.js'
 
@@ -28,6 +29,8 @@ export function EntryEditor({ entry, onClose, onSaved, onDeleted, onChanged }) {
   const [caption, setCaption] = useState(entry.post.caption ?? '')
   const [hashtags, setHashtags] = useState((entry.post.hashtags ?? []).join(' '))
   const [published, setPublished] = useState(entry.post.status === 'published')
+  // Bumped to reload the results after Instagram changes them.
+  const [resultsRound, setResultsRound] = useState(0)
   const [confirmRemove, setConfirmRemove] = useState(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
@@ -161,8 +164,19 @@ export function EntryEditor({ entry, onClose, onSaved, onDeleted, onChanged }) {
           </div>
         </form>
 
+        <PostToInstagram
+          post={entry.post}
+          onPublished={() => {
+            setPublished(true)
+            setResultsRound((n) => n + 1)
+            onChanged?.()
+          }}
+          onResults={() => setResultsRound((n) => n + 1)}
+        />
+
         <ResultsPanel
-          entry={entry}
+          key={resultsRound}
+          entry={published ? { ...entry, post: { ...entry.post, status: 'published' } } : entry}
           onMarkedPosted={() => {
             // Keep the edit form in step, so Save doesn't undo it.
             setPublished(true)
