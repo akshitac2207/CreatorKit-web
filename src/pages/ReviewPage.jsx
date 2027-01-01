@@ -95,6 +95,7 @@ function ReviewResult({ result }) {
 
       <section aria-label="Suggestions for next week">
         <h2>Next week</h2>
+        <p className="muted">Your next weekly plan will use these for the next 14 days.</p>
         <ol className="suggestions">
           {review.suggestions.map((s) => (
             <li key={s.title} className="card suggestion">
